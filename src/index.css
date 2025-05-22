@@ -24,7 +24,8 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
-:where(.css-dev-only-do-not-override-vrrzze).ant-row [class^="ant-row"], :where(.css-dev-only-do-not-override-vrrzze).ant-row [class*=" ant-row"] {
+
+.ant-row .ant-form-item-row .css-vrrzze{
   margin-bottom: 0 !important;
   display: grid !important;
   grid-template-columns: 1fr 3fr;
@@ -32,8 +33,7 @@ code {
 }
 
 @media (max-width: 768px) {
-  :where(.css-dev-only-do-not-override-vrrzze).ant-row [class^="ant-row"],
-  :where(.css-dev-only-do-not-override-vrrzze).ant-row [class*=" ant-row"] {
+  .ant-row .ant-form-item-row .css-vrrzze{
     grid-template-columns: 1fr;
     gap: 5px;
   }
