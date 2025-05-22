@@ -14,7 +14,8 @@ COPY . .
 # Set environment variable to ignore warnings during build
 ENV CI=false
 ENV NODE_OPTIONS=--max_old_space_size=4096
-ENV PUBLIC_URL=
+# Make sure all resources use HTTPS
+ENV PUBLIC_URL=https://create-react-app-site-production-b13e.up.railway.app
 
 # Build the app
 RUN npm run build

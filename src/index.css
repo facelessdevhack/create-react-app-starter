@@ -45,7 +45,7 @@ code {
   display: flex !important;
 }
 
-@import 'antd/dist/reset.css';
+/* Import Ant Design styles directly (avoid mixed content) */
 .App {
   text-align: center;
 }
