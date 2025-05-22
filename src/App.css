@@ -1,3 +1,4 @@
+@import 'antd/dist/reset.css';
 .App {
   text-align: center;
 }
@@ -34,5 +35,1094 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+.ant-table {
+  font-size: 12px;
+}
+[type=search]:focus {
+  border: 0px !important;
+  outline:none !important;
+  border-color: transparent !important;
+  --tw-ring-color: transparent !important;
+}
+
+/* Modern styling for Alloy Registration */
+.ant-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  border: none;
+}
+
+.ant-card:hover {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 24px;
+  background-color: #f8fafc;
+}
+
+.ant-card-head-title {
+  font-weight: 600;
+}
+
+.ant-card-body {
+  padding: 24px;
+}
+
+.ant-form-item-label > label {
+  font-weight: 600;
+  color: #333333;
+}
+
+.ant-input,
+.ant-select-selector,
+.ant-picker {
+  border-radius: 0.75rem !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.625rem 1rem !important;
+  transition: all 0.3s ease;
+  background-color: #f8fafc !important;
+}
+
+.ant-input:hover,
+.ant-select-selector:hover,
+.ant-picker:hover {
+  border-color: #94a3b8 !important;
+}
+
+.ant-input:focus,
+.ant-select-selector:focus,
+.ant-picker-focused {
+  border-color: #c00c00 !important;
+  box-shadow: 0 0 0 2px rgba(192, 12, 0, 0.2) !important;
+  background-color: #ffffff !important;
+}
+
+.ant-btn {
+  border-radius: 0.75rem;
+  height: auto;
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  text-transform: capitalize;
+}
+
+.ant-btn-primary {
+  background: #c00c00;
+  border-color: #c00c00;
+}
+
+.ant-btn-primary:hover {
+  background: #a30a00;
+  border-color: #a30a00;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(192, 12, 0, 0.2), 0 2px 4px -1px rgba(192, 12, 0, 0.1);
+}
+
+.ant-btn-default:hover {
+  border-color: #c00c00;
+  color: #c00c00;
+}
+
+.warranty-card-uploader .ant-upload.ant-upload-select-picture-card {
+  width: 100%;
+  height: 180px;
+  border-radius: 0.75rem;
+  border: 2px dashed #cbd5e1;
+  background-color: #f8fafc;
+  overflow: hidden;
+}
+
+.warranty-card-uploader .ant-upload.ant-upload-select-picture-card:hover {
+  border-color: #c00c00;
+}
+
+.ant-typography {
+  color: #333333;
+}
+
+h4.ant-typography {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+}
+
+.ant-typography.ant-typography-secondary {
+  color: #64748b;
+}
+
+.ant-divider {
+  margin: 32px 0;
+  border-color: #e2e8f0;
+}
+
+.ant-select-dropdown {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 8px;
+}
+
+.space-y-6 > .ant-card {
+  margin-bottom: 24px;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+}
+
+/* Make add modals stand out more */
+.space-y-6 .bg-gray-50.border {
+  border-radius: 1rem;
+  background-color: #f8f9fa !important;
+  border: 1px solid #e5e4e2 !important;
+}
+
+/* Style for OTP card */
+.mt-4.bg-gray-50.ant-card {
+  background: linear-gradient(135deg, #f5f4f3 0%, #e5e4e2 100%);
+  border-radius: 1rem;
+}
+
+/* Submit button styling */
+.px-8.h-12.text-base {
+  height: 3.5rem !important;
+  font-size: 1.125rem !important;
+  background: #c00c00;
+  border: none;
+  box-shadow: 0 4px 6px -1px rgba(192, 12, 0, 0.3), 0 2px 4px -1px rgba(192, 12, 0, 0.2);
+}
+
+.px-8.h-12.text-base:hover {
+  background: #a30a00;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px -1px rgba(192, 12, 0, 0.3), 0 3px 5px -1px rgba(192, 12, 0, 0.2);
+}
+
+/* Layout Styling */
+.app-layout {
+  background: linear-gradient(to bottom, #eef2ff, #f9fafb);
+  min-height: 100vh;
+}
+
+.site-layout-header {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  padding: 0 20px;
+  height: 64px;
+  line-height: 64px;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.site-layout-content {
+  min-height: calc(100vh - 64px - 60px);
+  padding: 24px 16px;
+}
+
+.header-user-info {
+  gap: 12px;
+}
+
+.header-user-info .w-8 {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(to right, #6366f1, #8b5cf6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.2), 0 2px 4px -1px rgba(99, 102, 241, 0.1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+  .ant-card-body {
+    padding: 16px;
+  }
+  
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+  
+  .app-sider {
+    position: absolute;
+    height: 100%;
+  }
+  
+  .site-layout {
+    margin-left: 0 !important;
+  }
+  
+  .site-layout-header {
+    padding: 0 12px;
+  }
+  
+  h4.ant-typography {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+  
+  .ant-card {
+    border-radius: 0.75rem;
+  }
+}
+
+/* Additional styles for buttons and inputs */
+.ant-btn {
+  border-radius: 0.75rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-btn-primary {
+  background: #c00c00 !important;
+  border-color: #c00c00 !important;
+  box-shadow: 0 4px 6px -1px rgba(192, 12, 0, 0.2), 0 2px 4px -1px rgba(192, 12, 0, 0.1) !important;
+}
+
+.ant-btn-primary:hover {
+  background: #a30a00 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 10px -2px rgba(192, 12, 0, 0.3), 0 3px 6px -1px rgba(192, 12, 0, 0.2) !important;
+}
+
+/* Custom text gradient for headings */
+.text-gradient {
+  background: #333333;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+/* Add depth to cards */
+.ant-card {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  border-radius: 1rem !important;
+  overflow: hidden;
+  border: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px solid #f0f0f0 !important;
+  background: linear-gradient(to right, #f9fafb, #f3f4f6) !important;
+}
+
+/* Custom input styling */
+.ant-input, .ant-picker, .ant-select-selector {
+  border-radius: 0.75rem !important;
+  padding: 0.5rem 1rem !important;
+  border: 1px solid #e5e7eb !important;
+  transition: all 0.3s ease !important;
+}
+
+
+.ant-input:hover, .ant-picker:hover, .ant-select-selector:hover {
+  border-color: #a5b4fc !important;
+}
+
+.ant-input:focus, .ant-picker-focused, .ant-select-focused .ant-select-selector {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Submit button styling */
+.px-8.h-12.text-base {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  padding: 0.75rem 2rem !important;
+  height: 3rem !important;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3), 0 2px 4px -1px rgba(99, 102, 241, 0.2) !important;
+}
+
+.px-8.h-12.text-base:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 10px -2px rgba(99, 102, 241, 0.4), 0 3px 6px -1px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* OTP card styling */
+.mt-4.bg-gray-50 {
+  background: linear-gradient(135deg, #eff6ff, #eef2ff) !important;
+  border-radius: 1rem !important;
+  border: 1px solid #dbeafe !important;
+}
+
+/* Background gradient for page */
+.bg-gradient-to-b.from-indigo-50.to-white {
+  background: linear-gradient(to bottom, #eef2ff, #ffffff) !important;
+}
+
+/* Custom upload button */
+.warranty-card-uploader .ant-upload.ant-upload-select-picture-card {
+  width: 100% !important;
+  height: 180px !important;
+  border-radius: 1rem !important;
+  border: 2px dashed #d1d5db !important;
+  background-color: #f9fafb !important;
+}
+
+.warranty-card-uploader .ant-upload.ant-upload-select-picture-card:hover {
+  border-color: #6366f1 !important;
+}
+
+/* Add modal styling */
+.mt-4.bg-gray-50.border.p-4.rounded-lg {
+  background: linear-gradient(135deg, #f5f7ff, #eef2ff) !important;
+  border: 1px solid #c7d2fe !important;
+  border-radius: 1rem !important;
+}
+
+/* Footer styling */
+.ant-layout-footer {
+  background: transparent !important;
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+/* Main layout styling */
+.modern-layout {
+  background-color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Header Styling */
+.modern-header {
+  display: flex !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0;
+  height: 70px;
+  line-height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  max-width: 1280px;
+  padding: 0 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-image {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-circle {
+  width: 36px;
+  height: 36px;
+  background: #c00c00;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 4px 6px -1px rgba(192, 12, 0, 0.2);
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: 0.5px;
+}
+
+/* Header Menu */
+.header-menu {
+  background: transparent;
+  border-bottom: none;
+  font-weight: 500;
+}
+
+.header-menu .ant-menu-item {
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.header-menu .ant-menu-item:hover {
+  color: #c00c00;
+}
+
+.header-menu .ant-menu-item-selected {
+  color: #c00c00;
+}
+
+.header-menu .ant-menu-item-selected::after {
+  background-color: #c00c00;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info a {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  color: #4b5563;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.contact-info a:hover {
+  color: #c00c00;
+}
+
+.header-icon {
+  font-size: 20px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.header-icon:hover {
+  color: #c00c00;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #4b5563;
+  margin-right: 10px;
+}
+
+.user-avatar {
+  background: #c00c00;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero-section {
+  display: block;
+  background: linear-gradient(135deg, #c00c00 0%, #8b0000 100%);
+  color: white;
+  padding: 60px 0;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+  padding: 0 16px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Content Styling */
+.site-content {
+  padding: 0px 0 40px 0;
+  min-height: calc(100vh - 70px - 400px);
+  background-color: #f9fafb;
+}
+
+/* Footer Styling */
+.modern-footer {
+  background-color: #1f2937 !important;
+  color: #f3f4f6;
+  padding: 60px 0 30px 0 !important;
+}
+
+.footer-content {
+  margin-bottom: 32px;
+}
+
+.footer-column {
+  margin-bottom: 24px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.footer-logo-image {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-description {
+  color: #d1d5db;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.social-icons {
+  display: flex;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: #c00c00;
+  transform: translateY(-3px);
+}
+
+.footer-heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-heading:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 40px;
+  background-color: #c00c00;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #d1d5db;
+  font-size: 14px;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+.contact-info p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.footer-bottom {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.footer-copyright {
+  color: #9ca3af;
+}
+
+.footer-legal {
+  display: flex;
+}
+
+.footer-link {
+  color: #9ca3af;
+  transition: color 0.2s ease;
+  font-size: 14px;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+/* Mobile menu button */
+.mobile-menu-button {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-menu {
+    display: none;
+  }
+
+  .modern-header {
+    height: 60px;
+    line-height: 60px;
+  }
+  
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  .site-content {
+    min-height: calc(100vh - 60px - 600px);
+  }
+  
+  .footer-column {
+    margin-bottom: 32px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+   
+  /* Mobile header actions positioning */
+  .header-actions {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .contact-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .contact-info a {
+    justify-content: center;
+    margin: 5px 0;
+    padding: 5px 0;
+    width: 100%;
+    font-size: 14px;
+  }
+  
+  /* Footer contact info */
+  .footer-logo-image {
+    height: 50px;
+    margin: 0 auto;
+    display: block;
+  }
+  
+  .contact-info p {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 480px) {
+  .contact-info a {
+    font-size: 13px;
+  }
+  
+  .logo-image {
+    height: 40px;
+  }
+  
+  .hero-title {
+    font-size: 1.5rem;
+  }
+  
+  .hero-description {
+    font-size: 0.875rem;
+  }
+}
+
+/* Make required field asterisks appear AFTER the text instead of before */
+.ant-form-item-required::before {
+  display: none !important; /* Hide the default asterisk before text */
+}
+
+.ant-form-item-required::after {
+  display: inline-block !important;
+  margin-left: 4px;
+  color: #c00c00 !important;
+  font-size: 16px !important;
+  font-family: SimSun, sans-serif;
+  line-height: 1;
+  content: '*' !important;
+}
+
+/* Ensure asterisks are visible on mobile */
+@media (max-width: 768px) {
+  .ant-form-item-required::after {
+    font-size: 18px !important;
+    margin-left: 5px !important;
+    vertical-align: middle !important;
+    font-weight: bold !important;
+  }
+  
+  .ant-form-item-label > label {
+    height: auto !important;
+    margin-bottom: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+}
+
+/* Header Styling */
+.modern-header {
+  display: flex !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0;
+  height: 70px;
+  line-height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Review & Submit section styling for better readability */
+.review-summary {
+  padding: 10px;
+}
+
+.review-summary .ant-divider {
+  margin: 32px 0 16px;
+  border-color: #f0f0f0;
+}
+
+.review-summary .ant-divider .ant-typography {
+  color: #c00c00;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+  height: 100%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.info-item:hover {
+  background-color: #f3f4f6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.info-item .ant-typography.ant-typography-secondary {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #6b7280;
+}
+
+.info-value {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  color: #111827 !important;
+  word-break: break-word;
+}
+
+.review-notice-container {
+  margin-top: 32px !important;
+  background-color: #fffbeb;
+  border: 1px solid #fef3c7;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.review-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #92400e;
+  margin-bottom: 0 !important;
+}
+
+.review-notice .anticon {
+  color: #f59e0b;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* Mobile optimizations for review section */
+@media (max-width: 768px) {
+  .info-item {
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+  
+  .info-value {
+    font-size: 15px !important;
+  }
+  
+  .review-summary .ant-divider .ant-typography {
+    font-size: 18px;
+  }
+  
+  .review-notice-container {
+    padding: 12px;
+  }
+}
+
+/* Make required field asterisks appear AFTER the text instead of before */
+.ant-form-item-required::before {
+  display: none !important; /* Hide the default asterisk before text */
+}
+
+.step-card {
+  margin-bottom: 24px;
+  background-color: #ffffff;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+.step-card .ant-card-head {
+  background: linear-gradient(to right, #fcfcfc, #f8f8f8) !important;
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+  padding: 16px 24px !important;
+}
+
+.step-card .ant-card-head-title h3 {
+  margin-bottom: 0;
+  color: #1f2937;
+}
+
+/* Enhanced submit button styling */
+.submit-button {
+  height: 48px !important;
+  font-size: 16px !important;
+  background: #c00c00 !important;
+  border-color: #c00c00 !important;
+  box-shadow: 0 4px 6px -1px rgba(192, 12, 0, 0.3), 0 2px 4px -1px rgba(192, 12, 0, 0.2) !important;
+  min-width: 180px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.submit-button:hover {
+  background: #a30a00 !important;
+  border-color: #a30a00 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 8px -1px rgba(192, 12, 0, 0.3), 0 3px 5px -1px rgba(192, 12, 0, 0.2) !important;
+}
+
+.review-summary-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Form Steps styling */
+.ant-steps {
+  padding: 24px !important;
+  background-color: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  margin-bottom: 24px !important;
+}
+
+.ant-steps-item-title {
+  font-weight: 500 !important;
+}
+
+.ant-steps-item-active .ant-steps-item-title {
+  font-weight: 600 !important;
+}
+
+.ant-steps-item-finish .ant-steps-item-icon {
+  background-color: #c00c00 !important;
+  border-color: #c00c00 !important;
+}
+
+.ant-steps-item-finish .ant-steps-item-icon .ant-steps-icon {
+  color: white !important;
+}
+
+.ant-steps-item-active .ant-steps-item-icon {
+  background-color: #c00c00 !important;
+  border-color: #c00c00 !important;
+}
+
+.ant-steps-item-active .ant-steps-item-icon .ant-steps-icon {
+  color: white !important;
+}
+
+.ant-steps-item-finish .ant-steps-item-container .ant-steps-item-tail::after {
+  background-color: #c00c00 !important;
+}
+
+/* Form navigation buttons */
+.steps-action {
+  margin-top: 32px !important;
+  margin-bottom: 48px !important;
+}
+
+.prev-button {
+  background-color: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+  color: #4b5563 !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+  font-weight: 500 !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.3s ease !important;
+}
+
+.prev-button:hover {
+  background-color: #e5e7eb !important;
+  border-color: #9ca3af !important;
+  color: #1f2937 !important;
+}
+
+.prev-button .anticon {
+  margin-right: 8px;
+}
+
+.continue-btn {
+  height: 48px !important;
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3), 0 2px 4px -1px rgba(37, 99, 235, 0.2) !important;
+  min-width: 140px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.continue-btn:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3), 0 3px 5px -1px rgba(37, 99, 235, 0.2) !important;
+}
+
+.continue-btn .anticon {
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .ant-steps {
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  
+  .form-content {
+    padding: 0 16px !important;
+  }
+  
+  .steps-action {
+    margin-top: 24px !important;
+    margin-bottom: 32px !important;
+  }
+  
+  .continue-btn, .submit-button, .prev-button {
+    height: 44px !important;
+    font-size: 15px !important;
+    padding: 0 16px !important;
   }
 }
