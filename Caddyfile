@@ -29,11 +29,6 @@
 	# enable gzipping responses
 	encode gzip
 
-	# Set appropriate MIME types
-	mime {
-		# Default MIME types
-	}
-
 	# serve files from 'build'
 	file_server
 
@@ -42,6 +37,7 @@
 		not path *.js *.css *.svg *.ico *.jpg *.jpeg *.png *.webp *.avif *.json
 	}
 	handle @notStatic {
+		header Content-Type "text/html; charset=utf-8"
 		rewrite * /index.html
 	}
 }
