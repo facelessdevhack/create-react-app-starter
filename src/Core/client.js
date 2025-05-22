@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Create a new client
 const client = axios.create({
-  baseURL: '/v1', // Use relative path that will be proxied
+  baseURL: 'http://139.59.21.250:4000/v1',
   headers: {
     'Content-Type': 'application/json'
   }
