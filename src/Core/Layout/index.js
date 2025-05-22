@@ -1,22 +1,7 @@
-import { Layout, Avatar, Tooltip, Menu, Divider, Button } from 'antd'
+import { Layout, Divider } from 'antd'
 import React, { useState, useEffect } from 'react'
 import AlloyRegistration from '../../Modules/Alloy Registration/alloyRegistration'
-import {
-  UserOutlined,
-  BellOutlined,
-  QuestionCircleOutlined,
-  PhoneOutlined,
-  MailOutlined,
-  HomeOutlined,
-  ToolOutlined,
-  ShoppingOutlined,
-  TeamOutlined,
-  ContactsOutlined,
-  FacebookOutlined,
-  InstagramOutlined,
-  LinkedinOutlined,
-  MenuOutlined
-} from '@ant-design/icons'
+import { PhoneOutlined, MailOutlined } from '@ant-design/icons'
 
 const { Header, Content, Footer } = Layout
 
@@ -48,32 +33,6 @@ const App = () => {
               className='logo-image'
             />
           </div>
-
-          {/* <Menu mode='horizontal' className='header-menu'>
-            <Menu.Item key='home' icon={<HomeOutlined />}>
-              Home
-            </Menu.Item>
-            <Menu.Item key='products' icon={<ShoppingOutlined />}>
-              Products
-            </Menu.Item>
-            <Menu.Item key='services' icon={<ToolOutlined />}>
-              Services
-            </Menu.Item>
-            <Menu.Item key='dealers' icon={<TeamOutlined />}>
-              Dealers
-            </Menu.Item>
-            <Menu.Item key='contact' icon={<ContactsOutlined />}>
-              Contact
-            </Menu.Item>
-          </Menu>
-
-          {isMobile && (
-            <Button
-              icon={<MenuOutlined />}
-              className='mobile-menu-button'
-              onClick={() => setShowMobileMenu(!showMobileMenu)}
-            />
-          )} */}
 
           {(!isMobile || showMobileMenu) && (
             <div className='header-actions'>
@@ -143,13 +102,13 @@ const App = () => {
               © {new Date().getFullYear()} Plati India. All rights reserved.
             </div>
             <div className='footer-legal flex space-x-4 mt-4 md:mt-0'>
-              <a href='#' className='footer-link'>
+              <a href='/' className='footer-link'>
                 Privacy Policy
               </a>
-              <a href='#' className='footer-link'>
+              <a href='/' className='footer-link'>
                 Terms of Service
               </a>
-              <a href='#' className='footer-link'>
+              <a href='/' className='footer-link'>
                 Sitemap
               </a>
             </div>
