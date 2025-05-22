@@ -29,17 +29,9 @@
 	# enable gzipping responses
 	encode gzip
 
-	# Add proper headers for security and caching
-	header {
-		# Enable browser caching
-		Cache-Control "public, max-age=3600"
-		# Security headers
-		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-		X-Content-Type-Options "nosniff"
-		X-Frame-Options "DENY"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		# Ensure proper content types
-		+Content-Type {file_type}
+	# Set appropriate MIME types
+	mime {
+		# Default MIME types
 	}
 
 	# serve files from 'build'
@@ -48,9 +40,8 @@
 	# Handle all routes using a single SPA approach
 	@notStatic {
 		not path *.js *.css *.svg *.ico *.jpg *.jpeg *.png *.webp *.avif *.json
-		file {
-			try_files {path} /index.html
-		}
 	}
-	rewrite @notStatic /index.html
+	handle @notStatic {
+		rewrite * /index.html
+	}
 }
