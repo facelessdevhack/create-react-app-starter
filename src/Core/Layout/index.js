@@ -2,6 +2,7 @@ import { Layout, Divider } from 'antd'
 import React, { useState, useEffect } from 'react'
 import AlloyRegistration from '../../Modules/Alloy Registration/alloyRegistration'
 import { PhoneOutlined, MailOutlined } from '@ant-design/icons'
+import { Link } from 'react-router-dom'
 
 const { Header, Content, Footer } = Layout
 
@@ -27,11 +28,13 @@ const App = () => {
       <Header className='modern-header'>
         <div className='header-content container mx-auto flex justify-between items-center h-full'>
           <div className='brand-logo flex items-center'>
-            <img
-              src={`${process.env.PUBLIC_URL}/images/plati-logo.png`}
-              alt='Plati India Logo'
-              className='logo-image'
-            />
+            <Link to='/'>
+              <img
+                src={`${process.env.PUBLIC_URL}/images/plati-logo.png`}
+                alt='Plati India Logo'
+                className='logo-image'
+              />
+            </Link>
           </div>
 
           {(!isMobile || showMobileMenu) && (
@@ -78,11 +81,13 @@ const App = () => {
           <div className='footer-content grid grid-cols-1 md:grid-cols-1 gap-8'>
             <div className='footer-column'>
               <div className='footer-logo'>
-                <img
-                  src={`${process.env.PUBLIC_URL}/images/plati-footer-logo.png`}
-                  alt='Plati India'
-                  className='footer-logo-image'
-                />
+                <Link to='/'>
+                  <img
+                    src={`${process.env.PUBLIC_URL}/images/plati-footer-logo.png`}
+                    alt='Plati India'
+                    className='footer-logo-image'
+                  />
+                </Link>
               </div>
               <div className='contact-info mt-4 text-center'>
                 <p>
@@ -102,15 +107,15 @@ const App = () => {
               © {new Date().getFullYear()} Plati India. All rights reserved.
             </div>
             <div className='footer-legal flex space-x-4 mt-4 md:mt-0'>
-              <a href='/' className='footer-link'>
+              <Link to='/' className='footer-link'>
                 Privacy Policy
-              </a>
-              <a href='/' className='footer-link'>
+              </Link>
+              <Link to='/' className='footer-link'>
                 Terms of Service
-              </a>
-              <a href='/' className='footer-link'>
+              </Link>
+              <Link to='/' className='footer-link'>
                 Sitemap
-              </a>
+              </Link>
             </div>
           </div>
         </div>

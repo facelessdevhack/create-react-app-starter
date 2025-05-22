@@ -14,6 +14,7 @@ COPY . .
 # Set environment variable to ignore warnings during build
 ENV CI=false
 ENV NODE_OPTIONS=--max_old_space_size=4096
+ENV PUBLIC_URL=/
 
 # Build the app
 RUN npm run build
@@ -22,7 +23,7 @@ RUN npm run build
 FROM caddy:2.6-alpine
 
 # Copy built files from the build stage
-COPY --from=build /app/build /usr/share/caddy/
+COPY --from=build /app/build /usr/share/caddy
 
 # Copy Caddyfile
 COPY Caddyfile /etc/caddy/Caddyfile
