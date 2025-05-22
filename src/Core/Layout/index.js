@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 const { Header, Content, Footer } = Layout
 
 const App = () => {
-  const [showMobileMenu, setShowMobileMenu] = useState(false)
+  const [showMobileMenu] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {

@@ -4,14 +4,7 @@ import {
   CheckCircleOutlined,
   InfoCircleOutlined,
   ArrowLeftOutlined,
-  ArrowRightOutlined,
-  UserOutlined,
-  PhoneOutlined,
-  MailOutlined,
-  CalendarOutlined,
-  IdcardOutlined,
-  BankOutlined,
-  CarOutlined
+  ArrowRightOutlined
 } from '@ant-design/icons'
 import {
   DatePicker,
@@ -25,12 +18,8 @@ import {
   Button,
   Input,
   Typography,
-  Space,
-  Avatar,
-  Tooltip,
   Steps
 } from 'antd'
-import axios from 'axios'
 import moment from 'moment'
 import React, { useEffect, useState } from 'react'
 import { client } from '../../Core/client'

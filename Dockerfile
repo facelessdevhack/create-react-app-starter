@@ -14,7 +14,7 @@ COPY . .
 # Set environment variable to ignore warnings during build
 ENV CI=false
 ENV NODE_OPTIONS=--max_old_space_size=4096
-ENV PUBLIC_URL=/
+ENV PUBLIC_URL=
 
 # Build the app
 RUN npm run build
