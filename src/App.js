@@ -4,8 +4,9 @@ import NotFound from './404'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 function App () {
-  // Get the basename from PUBLIC_URL or use '/'
-  const basename = process.env.PUBLIC_URL || '/'
+  // For React Router, basename should be a path prefix, not a full URL
+  // Empty string or '/' are correct for apps at the root level
+  const basename = ''
 
   return (
     <div className='App'>
