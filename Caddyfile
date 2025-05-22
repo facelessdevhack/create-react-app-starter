@@ -29,6 +29,19 @@
 	# enable gzipping responses
 	encode gzip
 
+	# Add proper headers for security and caching
+	header {
+		# Enable browser caching
+		Cache-Control "public, max-age=3600"
+		# Security headers
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Ensure proper content types
+		+Content-Type {file_type}
+	}
+
 	# serve files from 'build'
 	file_server
 
