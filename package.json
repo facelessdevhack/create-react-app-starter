@@ -24,11 +24,9 @@
   },
   "eslintConfig": {
     "extends": [
-      "react-app",
-      "react-app/jest"
+      "react-app"
     ]
   },
-  "proxy": "http://139.59.21.250:4000",
   "browserslist": {
     "production": [
       ">0.2%",

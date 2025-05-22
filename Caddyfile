@@ -23,14 +23,6 @@
 	# health check for railway
 	rewrite /health /*
 
-	# API proxy
-	handle /v1/* {
-		reverse_proxy http://139.59.21.250:4000 {
-			header_up Host {upstream_hostport}
-			header_up X-Forwarded-Proto {scheme}
-		}
-	}
-
 	# serve from the 'build' folder (react-scripts builds into the 'build' folder)
 	root * /usr/share/caddy
 
