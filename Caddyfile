@@ -35,9 +35,9 @@
 	# Handle all routes using a single SPA approach
 	@notStatic {
 		not path *.js *.css *.svg *.ico *.jpg *.jpeg *.png *.webp *.avif *.json
+		file {
+			try_files {path} /index.html
+		}
 	}
-	handle @notStatic {
-		header Content-Type "text/html; charset=utf-8"
-		rewrite * /index.html
-	}
+	rewrite @notStatic /index.html
 }
