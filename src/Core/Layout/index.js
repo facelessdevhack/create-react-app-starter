@@ -28,7 +28,7 @@ const App = () => {
         <div className='header-content container mx-auto flex justify-between items-center h-full'>
           <div className='brand-logo flex items-center'>
             <img
-              src='/images/plati-logo.png'
+              src={`${process.env.PUBLIC_URL}/images/plati-logo.png`}
               alt='Plati India Logo'
               className='logo-image'
             />
@@ -79,7 +79,7 @@ const App = () => {
             <div className='footer-column'>
               <div className='footer-logo'>
                 <img
-                  src='/images/plati-footer-logo.png'
+                  src={`${process.env.PUBLIC_URL}/images/plati-footer-logo.png`}
                   alt='Plati India'
                   className='footer-logo-image'
                 />

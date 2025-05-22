@@ -1,6 +1,9 @@
 {
   "name": "create-react-app-starter",
   "version": "0.1.0",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@ant-design/icons": "^6.0.0",
     "@headlessui/react": "^2.2.4",
