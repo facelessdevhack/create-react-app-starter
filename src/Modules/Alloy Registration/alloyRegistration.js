@@ -1346,7 +1346,7 @@ const AlloyRegistration = () => {
   return (
     <>
       <div className='container mx-auto'>
-        <div className='py-10 px-20'>
+        <div className='py-10 px-20 hidden md:block'>
           <Steps size='small' current={currentStep} direction='horizontal'>
             <Step title='Customer Details' />
             <Step title='Warranty Card' />

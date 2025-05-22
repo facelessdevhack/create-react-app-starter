@@ -36,30 +36,11 @@ const App = () => {
               />
             </Link>
           </div>
-
-          {(!isMobile || showMobileMenu) && (
-            <div className='header-actions'>
-              <div className='contact-info'>
-                <a
-                  href='tel:+919915704380'
-                  className='flex items-center justify-center text-gray-600 hover:text-red-600'
-                >
-                  <PhoneOutlined className='mr-1' /> +91-99157-04380
-                </a>
-                <a
-                  href='mailto:sales@platiindia.com'
-                  className='flex items-center justify-center text-gray-600 hover:text-red-600'
-                >
-                  <MailOutlined className='mr-1' /> sales@platiindia.com
-                </a>
-              </div>
-            </div>
-          )}
         </div>
       </Header>
 
       <div className='hero-section'>
-        <div className='container mx-auto px-4 py-16'>
+        <div className='container mx-auto px-4 md:py-10 py-0'>
           <div className='hero-content'>
             <h1 className='hero-title'>Alloy Wheel Warranty Registration</h1>
             <p className='hero-description'>
