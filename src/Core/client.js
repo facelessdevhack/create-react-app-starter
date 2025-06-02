@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Create a new client
 const client = axios.create({
-  baseURL: 'http://localhost:4000/v1',
+  baseURL: process.env.REACT_APP_API_URL,
   headers: {
     'Content-Type': 'application/json'
   }

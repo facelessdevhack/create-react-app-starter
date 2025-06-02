@@ -29,8 +29,8 @@ COPY --from=build /app/build /usr/share/caddy
 # Copy Caddyfile
 COPY Caddyfile /etc/caddy/Caddyfile
 
-# Expose port (Railway automatically sets this, but including for completeness)
-EXPOSE ${PORT:-3000}
+# Expose port - Railway will set PORT environment variable
+EXPOSE $PORT
 
 # Start Caddy
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile"] 
