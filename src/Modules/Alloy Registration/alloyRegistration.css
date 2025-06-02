@@ -1,0 +1,950 @@
+/* ========================================
+   PLATI INDIA WARRANTY REGISTRATION
+   Mobile-First Design System
+======================================== */
+
+/* Root Variables - Plati India Branding */
+:root {
+  --plati-primary: #1F2937;
+  --plati-secondary: #374151;
+  --plati-accent: #3B82F6;
+  --plati-success: #10B981;
+  --plati-warning: #F59E0B;
+  --plati-error: #EF4444;
+  --plati-bg: #F9FAFB;
+  --plati-surface: #FFFFFF;
+  --plati-border: #E5E7EB;
+  --plati-text-primary: #111827;
+  --plati-text-secondary: #6B7280;
+  --plati-text-muted: #9CA3AF;
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  
+  /* Borders */
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-width: 1px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+.warranty-registration {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--plati-bg) 0%, #F3F4F6 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========================================
+   HEADER SECTION
+======================================== */
+.app-header {
+  background: var(--plati-primary);
+  border-bottom: 2px solid var(--plati-accent);
+  padding: var(--spacing-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-section .logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.dealer-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: white;
+}
+
+.dealer-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.dealer-name {
+  color: white !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dealer-contact {
+  color: var(--plati-text-muted) !important;
+  font-size: 0.75rem;
+}
+
+/* Mobile Header Adjustments */
+@media (max-width: 640px) {
+  .header-content {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .dealer-details {
+    display: none;
+  }
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+.hero-section {
+  background: linear-gradient(135deg, var(--plati-primary) 0%, var(--plati-secondary) 100%);
+  color: white;
+  padding: var(--spacing-2xl) var(--spacing-md);
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-icon {
+  font-size: 3rem;
+  color: var(--plati-accent);
+  margin-bottom: var(--spacing-lg);
+}
+
+.hero-title {
+  color: white !important;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md) !important;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  color: var(--plati-text-muted) !important;
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-xl);
+  opacity: 0.9;
+}
+
+.hero-features {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: white;
+}
+
+.feature-icon {
+  color: var(--plati-success);
+  font-size: 1.125rem;
+}
+
+/* Mobile Hero Adjustments */
+@media (max-width: 640px) {
+  .hero-section {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+  
+  .hero-title {
+    font-size: 1.5rem !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem !important;
+  }
+  
+  .hero-features {
+    gap: var(--spacing-md);
+  }
+  
+  .feature-item {
+    font-size: 0.875rem;
+  }
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+.main-content {
+  padding: var(--spacing-2xl) 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Mobile Container Adjustments */
+@media (max-width: 640px) {
+  .main-content {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+/* ========================================
+   PROGRESS STEPS
+======================================== */
+.steps-container {
+  margin-bottom: var(--spacing-2xl);
+  background: var(--plati-surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: var(--border-width) solid var(--plati-border);
+}
+
+.steps-container .ant-steps {
+  margin: 0;
+}
+
+.steps-container .ant-steps-item-process .ant-steps-item-icon {
+  background-color: var(--plati-accent) !important;
+  border-color: var(--plati-accent) !important;
+}
+
+.steps-container .ant-steps-item-finish .ant-steps-item-icon {
+  background-color: var(--plati-success) !important;
+  border-color: var(--plati-success) !important;
+}
+
+.step-title-mobile {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Mobile Steps Adjustments */
+@media (max-width: 640px) {
+  .steps-container {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .step-title-mobile {
+    display: none;
+  }
+}
+
+/* ========================================
+   FORM CONTAINER
+======================================== */
+.form-container {
+  margin-bottom: var(--spacing-xl);
+}
+
+.form-card {
+  border: none !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--border-radius-lg) !important;
+  overflow: hidden;
+}
+
+.form-card .ant-card-body {
+  padding: var(--spacing-2xl) !important;
+}
+
+/* Mobile Form Card Adjustments */
+@media (max-width: 640px) {
+  .form-card .ant-card-body {
+    padding: var(--spacing-lg) !important;
+  }
+}
+
+/* ========================================
+   STEP CONTENT
+======================================== */
+.step-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: var(--border-width) solid var(--plati-border);
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  color: var(--plati-accent);
+  margin-bottom: var(--spacing-md);
+}
+
+.step-title {
+  color: var(--plati-text-primary) !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  margin-bottom: var(--spacing-sm) !important;
+}
+
+.step-description {
+  color: var(--plati-text-secondary) !important;
+  font-size: 1rem;
+}
+
+/* Mobile Step Header Adjustments */
+@media (max-width: 640px) {
+  .step-header {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .step-icon {
+    font-size: 2rem;
+  }
+  
+  .step-title {
+    font-size: 1.25rem !important;
+  }
+  
+  .step-description {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+  width: 100%;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+  color: var(--plati-text-primary);
+  font-size: 0.875rem;
+  text-align: left;
+  width: 100%;
+}
+
+.form-label .ant-typography {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.form-input,
+.form-select {
+  width: 100% !important;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--plati-border);
+  transition: all 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-input:hover,
+.form-select:hover {
+  border-color: var(--plati-accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--plati-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* CustomSelect specific styling */
+.form-select .ant-select {
+  width: 100% !important;
+}
+
+.form-select .ant-select-selector {
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--plati-border) !important;
+  padding: 0 var(--spacing-md) !important;
+}
+
+.form-select .ant-select-selection-item {
+  line-height: 38px !important;
+  padding: 0 !important;
+}
+
+.form-select .ant-select-selection-placeholder {
+  line-height: 38px !important;
+  color: var(--plati-text-muted);
+}
+
+/* Ant Design Input overrides */
+.ant-input,
+.ant-input-number {
+  width: 100% !important;
+  /* height: 40px; */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--plati-border);
+  font-size: 0.875rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
+}
+
+.ant-input::placeholder,
+.ant-input-number-input::placeholder {
+  text-align: center;
+  color: var(--plati-text-muted);
+  font-size: 0.875rem;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input:hover,
+.ant-input-number:focus,
+.ant-input-number-focused,
+.ant-input-number:hover {
+  border-color: var(--plati-accent) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+  text-align: center;
+}
+
+.ant-input-number {
+  width: 100% !important;
+}
+
+.ant-input-number-input {
+  height: 38px;
+  padding: 0 var(--spacing-md);
+  text-align: center;
+}
+
+/* Form Input specific styling */
+.form-input {
+  text-align: center !important;
+}
+
+.form-input::placeholder {
+  text-align: center !important;
+  color: var(--plati-text-muted) !important;
+  font-size: 0.875rem !important;
+}
+
+/* CustomSelect placeholder centering */
+.form-select .ant-select-selection-placeholder {
+  line-height: 38px !important;
+  color: var(--plati-text-muted);
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.form-select .ant-select-selection-item {
+  line-height: 38px !important;
+  padding: 0 !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Mobile Form Elements */
+@media (max-width: 640px) {
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .form-label {
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+  
+  .form-input,
+  .form-select,
+  .ant-input,
+  .ant-input-number,
+  .ant-select {
+    width: 100% !important;
+    font-size: 0.875rem;
+  }
+  
+  /* Ensure CustomSelect is full width on mobile */
+  .form-select .ant-select,
+  .form-select .ant-select-selector {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+  
+  /* Row and Col spacing adjustments for mobile */
+  .ant-row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  .ant-col {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ========================================
+   REVIEW SECTION
+======================================== */
+.review-section {
+  display: flex;
+  flex-direction: column;
+  /* gap: var(--spacing-lg); */
+}
+
+.review-card {
+  background: var(--plati-bg);
+  border: var(--border-width) solid var(--plati-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+}
+
+.review-card .ant-typography h5 {
+  color: var(--plati-text-primary) !important;
+  font-weight: 600 !important;
+  margin-bottom: var(--spacing-md) !important;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: var(--border-width) solid var(--plati-border);
+}
+
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+/* Mobile Review Section */
+@media (max-width: 640px) {
+  .review-card {
+    padding: var(--spacing-md);
+  }
+  
+  .review-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+}
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.back-btn {
+  background: var(--plati-surface) !important;
+  border: var(--border-width) solid var(--plati-border) !important;
+  color: var(--plati-text-secondary) !important;
+  border-radius: var(--border-radius) !important;
+  font-weight: 500 !important;
+  min-width: 120px;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.back-btn:hover {
+  border-color: var(--plati-accent) !important;
+  color: var(--plati-accent) !important;
+}
+
+.next-btn,
+.submit-btn {
+  background: var(--plati-accent) !important;
+  border: var(--border-width) solid var(--plati-accent) !important;
+  border-radius: var(--border-radius) !important;
+  font-weight: 600 !important;
+  min-width: 140px;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.next-btn:hover,
+.submit-btn:hover {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Mobile Form Actions */
+@media (max-width: 640px) {
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: var(--spacing-sm);
+  }
+  
+  .back-btn,
+  .next-btn,
+  .submit-btn {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* ========================================
+   OTP SECTION
+======================================== */
+.otp-card {
+  border: none !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--border-radius-lg) !important;
+}
+
+.otp-card .ant-card-body {
+  padding: var(--spacing-2xl) !important;
+}
+
+.otp-section {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.success-header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.success-icon {
+  background: linear-gradient(135deg, var(--plati-success), #059669);
+  color: white;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-lg);
+  font-size: 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.success-description {
+  color: var(--plati-text-secondary) !important;
+  font-size: 1rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.otp-verification {
+  margin-top: var(--spacing-xl);
+}
+
+.otp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.full-width-btn {
+  width: 100% !important;
+  background: var(--plati-accent) !important;
+  border: var(--border-width) solid var(--plati-accent) !important;
+  border-radius: var(--border-radius) !important;
+  font-weight: 600 !important;
+  padding: var(--spacing-md) var(--spacing-lg) !important;
+  height: auto !important;
+  font-size: 1rem !important;
+}
+
+.full-width-btn:hover {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+.resend-btn {
+  color: var(--plati-accent) !important;
+  font-weight: 500 !important;
+  text-decoration: underline !important;
+}
+
+.resend-btn:hover {
+  color: #2563EB !important;
+}
+
+/* Mobile OTP Section */
+@media (max-width: 640px) {
+  .otp-card .ant-card-body {
+    padding: var(--spacing-lg) !important;
+  }
+  
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .success-description {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* ========================================
+   FOOTER SECTION
+======================================== */
+.app-footer {
+  background: var(--plati-primary);
+  color: white;
+  padding: var(--spacing-2xl) 0 var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.footer-title {
+  color: white !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  margin-bottom: var(--spacing-sm) !important;
+}
+
+.footer-text {
+  color: var(--plati-text-muted) !important;
+  font-size: 0.875rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--plati-text-muted);
+  font-size: 0.875rem;
+}
+
+.contact-icon {
+  color: var(--plati-accent);
+  font-size: 1rem;
+}
+
+.footer-divider {
+  border-color: var(--plati-secondary) !important;
+  margin: var(--spacing-lg) 0 var(--spacing-md) !important;
+}
+
+.footer-bottom {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.copyright {
+  color: var(--plati-text-muted) !important;
+  font-size: 0.75rem;
+}
+
+/* Mobile Footer */
+@media (max-width: 640px) {
+  .app-footer {
+    padding: var(--spacing-xl) 0 var(--spacing-md);
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    text-align: center;
+  }
+  
+  .contact-item {
+    justify-content: center;
+  }
+}
+
+/* ========================================
+   ANT DESIGN OVERRIDES
+======================================== */
+
+/* Steps Component */
+.ant-steps .ant-steps-item-process .ant-steps-item-title {
+  color: var(--plati-accent) !important;
+  font-weight: 600 !important;
+}
+
+.ant-steps .ant-steps-item-finish .ant-steps-item-title {
+  color: var(--plati-success) !important;
+}
+
+/* Input Components */
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  border-color: var(--plati-accent) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+}
+
+.ant-input-number:focus,
+.ant-input-number-focused {
+  border-color: var(--plati-accent) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Card Components */
+.ant-card {
+  border-radius: var(--border-radius-lg) !important;
+}
+
+.ant-card-head {
+  border-bottom: var(--border-width) solid var(--plati-border) !important;
+  background: var(--plati-bg) !important;
+}
+
+.ant-card-head-title {
+  color: var(--plati-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Typography Components */
+.ant-typography h1,
+.ant-typography h2,
+.ant-typography h3,
+.ant-typography h4,
+.ant-typography h5 {
+  color: var(--plati-text-primary) !important;
+}
+
+.ant-typography {
+  color: var(--plati-text-secondary) !important;
+}
+
+/* Button Loading State */
+.ant-btn-loading {
+  opacity: 0.8 !important;
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+======================================== */
+
+/* Hide on mobile */
+@media (max-width: 640px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+/* Show only on mobile */
+@media (min-width: 641px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-card,
+.otp-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+.form-input:focus,
+.form-select:focus {
+  outline: 2px solid var(--plati-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --plati-border: #000000;
+    --plati-text-secondary: #000000;
+  }
+}
+
+/* Date Input specific styling */
+.ant-input[type="date"] {
+  width: 100% !important;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--plati-border);
+  font-size: 0.875rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
+  color: var(--plati-text-primary);
+}
+
+.ant-input[type="date"]:focus,
+.ant-input[type="date"]:hover {
+  border-color: var(--plati-accent) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Date input calendar icon styling */
+.ant-input[type="date"]::-webkit-calendar-picker-indicator {
+  color: var(--plati-accent);
+  cursor: pointer;
+  background: transparent;
+  filter: invert(47%) sepia(98%) saturate(2618%) hue-rotate(209deg) brightness(97%) contrast(98%);
+} 

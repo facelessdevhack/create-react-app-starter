@@ -1,277 +1,241 @@
+import React, { useState, useEffect } from 'react'
+import './alloyRegistration.css'
+import CustomSelect from '../../Core/common/CustomSelect'
+import { useAuth } from '../../Core/Auth/AuthContext'
+import { client } from '../../Core/client'
+import { jwtDecode } from 'jwt-decode'
 import {
-  LoadingOutlined,
-  PlusOutlined,
-  CheckCircleOutlined,
-  InfoCircleOutlined,
-  ArrowLeftOutlined,
-  ArrowRightOutlined
-} from '@ant-design/icons'
-import {
-  DatePicker,
-  Divider,
+  Steps,
+  Button,
   Form,
+  Input,
   Upload,
-  message,
   Card,
   Row,
   Col,
-  Button,
-  Input,
+  Divider,
   Typography,
-  Steps
+  Avatar,
+  message,
+  Select,
+  InputNumber
 } from 'antd'
-import moment from 'moment'
-import React, { useEffect, useState } from 'react'
-import { client } from '../../Core/client'
-import CustomSelect from '../../Core/common/CustomSelect'
+import {
+  UserOutlined,
+  InboxOutlined,
+  CheckCircleOutlined,
+  ArrowRightOutlined,
+  ArrowLeftOutlined,
+  PhoneOutlined,
+  MailOutlined,
+  IdcardOutlined,
+  CarOutlined,
+  SettingOutlined,
+  SafetyOutlined,
+  DollarOutlined
+} from '@ant-design/icons'
 
-const { Title, Text, Paragraph } = Typography
 const { Step } = Steps
-
-const getBase64 = (img, callback) => {
-  const reader = new FileReader()
-  reader.addEventListener('load', () => callback(reader.result))
-  reader.readAsDataURL(img)
-}
-
-const beforeUpload = file => {
-  const isJpgOrPng = file.type === 'image/jpeg' || file.type === 'image/png'
-
-  if (!isJpgOrPng) {
-    message.error('You can only upload JPG/PNG file!')
-  }
-
-  const isLt2M = file.size / 1024 / 1024 < 2
-
-  if (!isLt2M) {
-    message.error('Image must smaller than 2MB!')
-  }
-
-  return isJpgOrPng && isLt2M
-}
+const { Option } = Select
+const { Title, Text } = Typography
+const { Dragger } = Upload
 
 const AlloyRegistration = () => {
-  const [alloys, setAlloys] = React.useState([])
-  const [sizes, setSizes] = React.useState([])
-  const [pcds, setPcds] = React.useState([])
-  const [holes, setHoles] = React.useState([])
-  const [finish, setFinish] = React.useState([])
-  const [alloyWarranty, setAlloyWarranty] = React.useState({
-    dop: '',
-    customer_name: '',
-    warranty_card_no: null,
-    mobile_no: null,
-    inches_id: null,
-    pcd_id: null,
-    holes_id: null,
-    finish_id: null,
-    alloy_model: null,
-    no_of_alloys: null,
-    vehicle_no: null,
-    vehicle_modal: null,
-    warranty_card_image: null,
-    dealer_id: null,
-    customer_email: null,
-    otp: ''
-  })
-  const [alloyModal, setAlloyModal] = React.useState(null)
-  const [brands, setBrands] = React.useState([])
-  const [addAlloy, setAddAlloy] = React.useState(false)
-  const [addSize, setAddSize] = React.useState(false)
-  const [addPcd, setAddPcd] = React.useState(false)
-  const [addHole, setAddHole] = React.useState(false)
-  const [addFinish, setAddFinish] = React.useState(false)
-  const [alloySize, setAlloySize] = React.useState(null)
-  const [dealers, setDealers] = React.useState(null)
-  const [selectedDealer, setSelectedDealer] = React.useState(null)
-  const [pcd, setPcd] = React.useState(null)
-  const [selectedHole, setSelectedHole] = React.useState(null)
-  const [selectedFinish, setSelectedFinish] = React.useState(null)
-  const [loading, setLoading] = React.useState(false)
-  const [imageUrl, setImageUrl] = React.useState()
-  const [checkOtp, setCheckOtp] = React.useState(false)
-  const [id, setId] = React.useState(null)
-
-  // Add Alloy States
-  const [alloyBrand, setAlloyBrand] = React.useState(null)
-  const [alloyModalName, setAlloyModalName] = React.useState(null)
-
-  // Add Size States
-  const [inches, setInches] = React.useState(null)
-
-  // Add PCD States
-  const [pcdName, setPcdName] = React.useState(null)
-
-  // Add Hole States
-  const [holeName, setHoleName] = React.useState(null)
-
-  // Add Finish States
-  const [finishName, setFinishName] = React.useState(null)
-
+  const { isAuthenticated, user: dealerInfo, getToken } = useAuth()
   const [currentStep, setCurrentStep] = useState(0)
+  const [checkOtp, setCheckOtp] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [id, setId] = useState('')
+  // State for all dropdown data
+  const [alloys, setAlloys] = useState([])
+  const [inches, setInches] = useState([])
+  const [pcds, setPcds] = useState([])
+  const [holes, setHoles] = useState([])
+  const [finishes, setFinishes] = useState([])
 
-  // When alloyWarranty changes, update the individual select values to ensure persistence
-  React.useEffect(() => {
-    // Sync the select values with alloyWarranty when it changes
-    if (alloyWarranty.dealer_id) setSelectedDealer(alloyWarranty.dealer_id)
-    if (alloyWarranty.alloy_model) setAlloyModal(alloyWarranty.alloy_model)
-    if (alloyWarranty.inches_id) setAlloySize(alloyWarranty.inches_id)
-    if (alloyWarranty.pcd_id) setPcd(alloyWarranty.pcd_id)
-    if (alloyWarranty.holes_id) setSelectedHole(alloyWarranty.holes_id)
-    if (alloyWarranty.finish_id) setSelectedFinish(alloyWarranty.finish_id)
-  }, [alloyWarranty])
+  // State for selected values
+  const [alloyModal, setAlloyModal] = useState('')
+  const [alloyInches, setAlloyInches] = useState('')
+  const [alloyPcd, setAlloyPcd] = useState('')
+  const [alloyHoles, setAlloyHoles] = useState('')
+  const [alloyFinish, setAlloyFinish] = useState('')
 
-  // Add a function to sync the individual select states back to alloyWarranty
-  const syncSelectsToAlloyWarranty = () => {
-    setAlloyWarranty(prev => ({
-      ...prev,
-      dealer_id: selectedDealer,
-      alloy_model: alloyModal,
-      inches_id: alloySize,
-      pcd_id: pcd,
-      holes_id: selectedHole,
-      finish_id: selectedFinish
-    }))
-  }
+  // Main warranty object
+  const [alloyWarranty, setAlloyWarranty] = useState({
+    customer_name: '',
+    mobile_no: '',
+    warranty_card_no: '',
+    dop: '',
+    vehicle_no: '',
+    vehicle_model: '',
+    no_of_alloys: 4,
+    amount: '',
+    otp: '',
+    warranty_card_image: null,
+    invoice_image: null,
+    id: null
+  })
 
-  // Call this function when navigating between steps
+  const steps = [
+    {
+      title: 'Customer Info',
+      icon: <UserOutlined />,
+      description: 'Customer details'
+    },
+    {
+      title: 'Warranty Card',
+      icon: <IdcardOutlined />,
+      description: 'Card information'
+    },
+    {
+      title: 'Alloy Details',
+      icon: <SettingOutlined />,
+      description: 'Wheel specifications'
+    },
+    {
+      title: 'Vehicle Info',
+      icon: <CarOutlined />,
+      description: 'Vehicle details'
+    },
+    {
+      title: 'Review & Submit',
+      icon: <CheckCircleOutlined />,
+      description: 'Final review'
+    }
+  ]
+
+  // Load all required data on component mount
+  useEffect(() => {
+    Promise.all([
+      client.get('/alloys'),
+      client.get('/alloys/inches'),
+      client.get('/alloys/pcds'),
+      client.get('/alloys/holes'),
+      client.get('/alloys/finishes')
+    ])
+      .then(([alloyRes, inchRes, pcdRes, holesRes, finishRes]) => {
+        setAlloys(alloyRes.data || [])
+        setInches(inchRes.data || [])
+        setPcds(pcdRes.data || [])
+        setHoles(holesRes.data || [])
+        setFinishes(finishRes.data || [])
+      })
+      .catch(err => {
+        console.error('Failed to load dropdown data:', err)
+        message.error('Failed to load form data')
+      })
+  }, [])
+
   const nextStep = () => {
-    syncSelectsToAlloyWarranty()
-    setCurrentStep(currentStep + 1)
+    if (validateCurrentStep()) {
+      setCurrentStep(current => current + 1)
+    }
   }
 
   const prevStep = () => {
-    syncSelectsToAlloyWarranty()
-    setCurrentStep(currentStep - 1)
+    setCurrentStep(current => current - 1)
   }
 
-  // Function to validate current step before proceeding
-  const validateAndProceed = () => {
-    // Sync select values to alloyWarranty before validation
-    syncSelectsToAlloyWarranty()
-
-    // In a real implementation, validate fields for the current step
-    if (currentStep === 0) {
-      if (
-        !alloyWarranty.customer_name ||
-        !alloyWarranty.mobile_no ||
-        !alloyWarranty.dop
-      ) {
-        message.warning('Please complete all required fields in this step.')
-        return
-      }
-
-      // Validate mobile number is numeric
-      if (!/^[0-9]+$/.test(alloyWarranty.mobile_no)) {
-        message.error('Mobile number must contain only digits')
-        return
-      }
-    } else if (currentStep === 1) {
-      if (!alloyWarranty.warranty_card_no) {
-        message.warning('Please complete all required fields in this step.')
-        return
-      }
-    } else if (currentStep === 2) {
-      if (!selectedDealer) {
-        message.warning('Please select a dealer.')
-        return
-      }
-    } else if (currentStep === 3) {
-      if (
-        !alloyModal ||
-        !alloySize ||
-        !pcd ||
-        !selectedHole ||
-        !selectedFinish ||
-        !alloyWarranty.no_of_alloys
-      ) {
-        message.warning('Please complete all required fields in this step.')
-        return
-      }
-    } else if (currentStep === 4) {
-      if (!alloyWarranty.vehicle_no || !alloyWarranty.vehicle_modal) {
-        message.warning('Please complete all required fields in this step.')
-        return
-      }
-    }
-
-    // If we're at the final step, register the alloy and show OTP verification
-    if (currentStep === 4) {
-      postAlloyRegistration()
-    } else {
-      nextStep()
-    }
-  }
-
-  const postAlloyRegistration = () => {
-    // Sync selects to alloyWarranty first
-    syncSelectsToAlloyWarranty()
-
-    console.log('Starting registration process with data:', alloyWarranty)
-
-    const payload = {
-      ...alloyWarranty,
-      alloy_model: alloyModal,
-      inches_id: alloySize,
-      pcd_id: pcd,
-      holes_id: selectedHole,
-      finish_id: selectedFinish,
-      dealer_id: selectedDealer
-    }
-
-    console.log('Submitting payload:', payload)
-
-    // Validate mobile number is numeric before submission
-    if (!/^[0-9]+$/.test(payload.mobile_no)) {
-      message.error('Mobile number must contain only digits')
-      return
-    }
-
-    client
-      .post('/alloys/register-alloys', payload)
-      .then(res => {
-        console.log('Registration successful:', res.data)
-        message.success('Alloy Registration Successful')
-        setId(res.data.id)
-        setCheckOtp(true)
-        // Automatically generate OTP after successful registration
-        setTimeout(() => {
-          generateOtp()
-        }, 1000)
-      })
-      .catch(err => {
-        console.error('Registration error:', err)
-        let errorMessage = 'Registration failed. Please try again.'
-
-        // Extract meaningful error message from the response if available
-        if (err.response && err.response.data && err.response.data.message) {
-          if (err.response.data.message.includes('mobile_no')) {
-            errorMessage =
-              'Please enter a valid mobile number (only digits allowed)'
-          } else {
-            errorMessage = `Error: ${err.response.data.message}`
-          }
+  const validateCurrentStep = () => {
+    switch (currentStep) {
+      case 0:
+        if (!alloyWarranty.customer_name || !alloyWarranty.mobile_no) {
+          message.error('Please fill in all customer information')
+          return false
         }
+        break
+      case 1:
+        if (!alloyWarranty.warranty_card_no || !alloyWarranty.dop) {
+          message.error(
+            'Please enter warranty card number and date of purchase'
+          )
+          return false
+        }
+        break
+      case 2:
+        if (
+          !alloyModal ||
+          !alloyInches ||
+          !alloyPcd ||
+          !alloyHoles ||
+          !alloyFinish
+        ) {
+          message.error('Please select all alloy specifications')
+          return false
+        }
+        break
+      case 3:
+        if (!alloyWarranty.vehicle_no || !alloyWarranty.vehicle_model) {
+          message.error('Please fill in all vehicle information')
+          return false
+        }
+        break
+    }
+    return true
+  }
 
-        message.error(errorMessage)
-      })
+  const handleSubmit = async () => {
+    if (!validateCurrentStep()) return
+
+    try {
+      setLoading(true)
+      const token = getToken()
+      const decodedToken = jwtDecode(token)
+
+      const warrantyData = {
+        ...alloyWarranty,
+        alloy_model: parseInt(alloyModal),
+        inches_id: parseInt(alloyInches),
+        pcd_id: parseInt(alloyPcd),
+        holes_id: parseInt(alloyHoles),
+        finish_id: parseInt(alloyFinish),
+        dealer_id: decodedToken.dealer_id,
+        mobile_no: parseInt(alloyWarranty.mobile_no),
+        amount: alloyWarranty.amount ? parseInt(alloyWarranty.amount) : null
+      }
+
+      const response = await client.post('/warranty/alloy', warrantyData)
+
+      if (response.data?.success) {
+        message.success('Warranty registered successfully!')
+        // Store the warranty ID for OTP operations
+        setAlloyWarranty(prev => ({
+          ...prev,
+          id: response.data.warranty?.id
+        }))
+        setCheckOtp(true)
+      } else {
+        message.error(response.data?.message || 'Registration failed')
+      }
+    } catch (error) {
+      console.error('Registration error:', error)
+      message.error(error.response?.data?.message || 'Registration failed')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const generateOtp = () => {
+    // Check if we have a warranty ID
+    if (!alloyWarranty.id) {
+      message.error('No warranty registration found. Please register first.')
+      return
+    }
+
     // generate 6 digit otp
     const otp = Math.floor(100000 + Math.random() * 900000).toString()
     console.log('Generated OTP:', otp)
 
     // For Ant Design v5 Input.OTP, we can set the string directly
-    setAlloyWarranty({
-      ...alloyWarranty,
+    setAlloyWarranty(prev => ({
+      ...prev,
       otp
-    })
+    }))
 
     client
       .post(`/alloys/update-otp`, {
         otp,
-        id
+        id: alloyWarranty.id
       })
       .then(res => {
         console.log('OTP updated successfully:', res)
@@ -299,13 +263,19 @@ const AlloyRegistration = () => {
   }
 
   const verifyOtp = () => {
-    if (!alloyWarranty.otp) {
+    if (!alloyWarranty.userOtp) {
       message.error('Please enter the OTP')
       return
     }
 
+    // Check if we have a warranty ID
+    if (!alloyWarranty.id) {
+      message.error('No warranty registration found. Please register first.')
+      return
+    }
+
     // Get OTP value - In Ant Design v5, the value might be an array or string
-    let otpValue = alloyWarranty.otp
+    let otpValue = alloyWarranty.userOtp
     if (Array.isArray(otpValue)) {
       otpValue = otpValue.join('')
     } else {
@@ -321,7 +291,10 @@ const AlloyRegistration = () => {
     }
 
     client
-      .post(`/alloys/verify-otp`, { id, otp: otpValue })
+      .post(`/alloys/verify-otp`, {
+        id: alloyWarranty.id,
+        otp: otpValue
+      })
       .then(res => {
         console.log('OTP verification successful:', res)
 
@@ -351,1053 +324,624 @@ const AlloyRegistration = () => {
       })
   }
 
-  useEffect(() => {
-    // Fetch alloys while preserving selection
-    client.get('/alloys').then(res => {
-      setAlloys(res.data)
-    })
-
-    // Fetch brands while preserving selection
-    client.get('/alloys/brands').then(res => {
-      setBrands(res.data)
-    })
-
-    // Fetch sizes while preserving selection
-    client.get('/alloys/sizes').then(res => {
-      setSizes(res.data)
-    })
-
-    // Fetch PCDs while preserving selection
-    client.get('/alloys/pcds').then(res => {
-      setPcds(res.data)
-    })
-
-    // Fetch holes while preserving selection
-    client.get('/alloys/holes').then(res => {
-      setHoles(res.data)
-    })
-
-    // Fetch finishes while preserving selection
-    client.get('/alloys/finishes').then(res => {
-      setFinish(res.data)
-    })
-
-    // Fetch dealers while preserving selection
-    client.get('/master/names').then(res => {
-      setDealers(res.data)
-    })
-  }, [])
-
-  const handleChange = info => {
-    if (info.file.status === 'uploading') {
-      setLoading(true)
-      return
-    }
-
-    if (info.file.status === 'done') {
-      setAlloyWarranty({
-        ...alloyWarranty,
-        warranty_card_image: info.file.response[0].fileUrl
-      })
-      // Get this url from response in real world.
-      getBase64(info.file.originFileObj, url => {
-        setLoading(false)
-        setImageUrl(url)
-      })
-    }
-  }
-
-  const handleAlloyAdd = e => {
-    e.preventDefault()
-    client
-      .post('/alloys/register-modal', {
-        brandId: alloyBrand,
-        modalName: alloyModalName
-      })
-      .then(res => {
-        message.success('Alloy Modal Added Successfully')
-        client.get('/alloys').then(res => {
-          setAlloys(res.data)
-        })
-        setAddAlloy(false)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
-
-  const handleSizeAdd = e => {
-    e.preventDefault()
-    client
-      .post('/alloys/sizes/add', {
-        inches
-      })
-      .then(res => {
-        message.success('Size Added Successfully')
-        client.get('/alloys/sizes').then(res => {
-          setSizes(res.data)
-        })
-        setAddSize(false)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
-
-  const handlePcdAdd = e => {
-    e.preventDefault()
-    client
-      .post('/alloys/pcds/add', {
-        pcd: pcdName
-      })
-      .then(res => {
-        message.success('PCD Added Successfully')
-        client.get('/alloys/pcds').then(res => {
-          setPcds(res.data)
-        })
-        setAddPcd(false)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
-
-  const handleHolesAdd = e => {
-    e.preventDefault()
-    client
-      .post('/alloys/holes/add', {
-        holes: holeName
-      })
-      .then(res => {
-        message.success('Holes Added Successfully')
-        client.get('/alloys/holes').then(res => {
-          setHoles(res.data)
-        })
-        setAddHole(false)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
-
-  const handleFinishAdd = e => {
-    e.preventDefault()
-    client
-      .post('/alloys/finishes/add', {
-        name: finishName
-      })
-      .then(res => {
-        message.success('Finish Added Successfully')
-        client.get('/alloys/finishes').then(res => {
-          setFinish(res.data)
-        })
-        setAddFinish(false)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
-
-  const uploadButton = (
-    <div>
-      {loading ? <LoadingOutlined /> : <PlusOutlined />}
-      <div
-        style={{
-          marginTop: 8
-        }}
-      >
-        Upload
-      </div>
-    </div>
-  )
-
-  // Render step content based on current step
   const renderStepContent = () => {
     switch (currentStep) {
       case 0:
         return (
-          <Card className='' title='Customer Information'>
-            <Row gutter={[24, 16]}>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Customer Name</Text>}
-                  name='customerName'
-                  required={true}
-                  rules={[
-                    { required: true, message: 'Please input customer name!' }
-                  ]}
-                >
-                  <Input
-                    placeholder='Enter Customer Name'
-                    value={alloyWarranty.customer_name}
-                    defaultValue={alloyWarranty.customer_name}
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        customer_name: e.target.value
-                      })
-                    }
-                    className='border-none'
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Mobile Number</Text>}
-                  name='mobileNo'
-                  required={true}
-                  rules={[
-                    { required: true, message: 'Please input mobile number!' },
-                    {
-                      pattern: /^[0-9]+$/,
-                      message: 'Please enter only numbers!'
-                    }
-                  ]}
-                  className='border-none'
-                >
-                  <Input
-                    placeholder='Enter Mobile Number'
-                    value={alloyWarranty.mobile_no}
-                    defaultValue={alloyWarranty.mobile_no}
-                    onChange={e => {
-                      // Only allow numeric input
-                      const numericValue = e.target.value.replace(/\D/g, '')
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        mobile_no: numericValue
-                      })
-                    }}
-                    type='tel'
-                    className='border-none'
-                    bordered={false}
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Email</Text>}
-                  name='customerEmail'
-                >
-                  <Input
-                    placeholder='Enter Customer Email'
-                    value={alloyWarranty.customer_email}
-                    defaultValue={alloyWarranty.customer_email}
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        customer_email: e.target.value
-                      })
-                    }
-                    bordered={false}
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Date of Purchase</Text>}
-                  name='dop'
-                  required={true}
-                  rules={[{ required: true, message: 'Please select date!' }]}
-                >
-                  <DatePicker
-                    className='w-full'
-                    value={alloyWarranty.dop ? moment(alloyWarranty.dop) : null}
-                    defaultValue={
-                      alloyWarranty.dop ? moment(alloyWarranty.dop) : null
-                    }
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        dop: moment(e).format('YYYY-MM-DD')
-                      })
-                    }
-                    placeholder='Select date'
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Dealer</Text>}
-                  name='dealer'
-                  required={true}
-                  rules={[{ required: true, message: 'Please select dealer!' }]}
-                >
-                  <CustomSelect
-                    list={dealers}
-                    name='dealer'
-                    placeholder='Select Dealer'
-                    value={selectedDealer}
-                    defaultValue={selectedDealer}
-                    onChange={setSelectedDealer}
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24}>
-                <Paragraph className='info-text'>
-                  <InfoCircleOutlined className='info-icon' />
-                  Select the dealer from whom you purchased the alloy wheels.
-                </Paragraph>
-              </Col>
-            </Row>
-          </Card>
+          <div className='step-content'>
+            <div className='step-header'>
+              <UserOutlined className='step-icon' />
+              <Title level={3} className='step-title'>
+                Customer Information
+              </Title>
+              <Text className='step-description'>
+                Enter customer details for warranty registration
+              </Text>
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Customer Name</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Input
+                size='large'
+                placeholder='Enter full name'
+                value={alloyWarranty.customer_name}
+                onChange={e =>
+                  setAlloyWarranty(prev => ({
+                    ...prev,
+                    customer_name: e.target.value
+                  }))
+                }
+                className='form-input'
+              />
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Mobile Number</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Input
+                size='large'
+                placeholder='Enter 10-digit mobile number'
+                value={alloyWarranty.mobile_no}
+                onChange={e =>
+                  setAlloyWarranty(prev => ({
+                    ...prev,
+                    mobile_no: e.target.value
+                  }))
+                }
+                maxLength={10}
+                className='form-input'
+              />
+            </div>
+          </div>
         )
+
       case 1:
         return (
-          <Card className='' title='Warranty Card Details'>
-            <Row gutter={[24, 16]}>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Warranty Card Number</Text>}
-                  name='warrantyCard'
-                  required={true}
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please input warranty card number!'
-                    }
-                  ]}
-                >
-                  <Input
-                    placeholder='Enter Warranty Card Number'
-                    value={alloyWarranty.warranty_card_no}
-                    defaultValue={alloyWarranty.warranty_card_no}
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        warranty_card_no: e.target.value
-                      })
-                    }
-                    bordered={false}
-                    style={{
-                      backgroundColor: 'transparent'
-                    }}
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Warranty Card Image</Text>}
-                  name='cardImage'
-                  required={true}
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please upload warranty card image!'
-                    }
-                  ]}
-                >
-                  <Upload
-                    name='avatar'
-                    listType='picture-card'
-                    className='warranty-card-uploader'
-                    showUploadList={false}
-                    action='http://139.59.21.250:4000/v1/upload/storej'
-                    beforeUpload={beforeUpload}
-                    onChange={handleChange}
-                  >
-                    {imageUrl ? (
-                      <img
-                        src={imageUrl}
-                        alt='avatar'
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          borderRadius: '8px'
-                        }}
-                      />
-                    ) : (
-                      uploadButton
-                    )}
-                  </Upload>
-                </Form.Item>
-              </Col>
-            </Row>
-          </Card>
+          <div className='step-content'>
+            <div className='step-header'>
+              <IdcardOutlined className='step-icon' />
+              <Title level={3} className='step-title'>
+                Warranty Card Details
+              </Title>
+              <Text className='step-description'>
+                Provide warranty card information
+              </Text>
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Warranty Card Number</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Input
+                size='large'
+                placeholder='Enter warranty card number'
+                value={alloyWarranty.warranty_card_no}
+                onChange={e =>
+                  setAlloyWarranty(prev => ({
+                    ...prev,
+                    warranty_card_no: e.target.value
+                  }))
+                }
+                className='form-input'
+              />
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Date of Purchase</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Input
+                size='large'
+                type='date'
+                placeholder='Select purchase date'
+                value={alloyWarranty.dop}
+                onChange={e =>
+                  setAlloyWarranty(prev => ({
+                    ...prev,
+                    dop: e.target.value
+                  }))
+                }
+                className='form-input'
+              />
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Amount (Optional)</Text>
+              </label>
+              <InputNumber
+                size='large'
+                placeholder='Enter amount'
+                value={alloyWarranty.amount}
+                onChange={value =>
+                  setAlloyWarranty(prev => ({ ...prev, amount: value }))
+                }
+                className='form-input'
+                style={{ width: '100%' }}
+                min={0}
+                formatter={value =>
+                  `₹ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+                }
+                parser={value => value.replace(/₹\s?|(,*)/g, '')}
+              />
+            </div>
+          </div>
         )
+
       case 2:
         return (
-          <Card className='step-card' title='Alloy Wheel Details'>
-            <Row gutter={[24, 16]}>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Alloy Model</Text>}
-                  name='alloy-model'
-                  required={true}
-                  rules={[
-                    { required: true, message: 'Please select alloy model!' }
-                  ]}
-                >
-                  <div className='flex items-center space-x-2'>
-                    <CustomSelect
-                      list={alloys}
-                      placeholder='Select Alloy Model'
-                      name='modalName'
-                      value={alloyModal}
-                      defaultValue={alloyModal}
-                      onChange={setAlloyModal}
-                      className='flex-1'
-                    />
-                    {/* <Tooltip title='Add New Alloy Model'>
-                      <Button
-                        type='primary'
-                        icon={<PlusOutlined />}
-                          onClick={() => setAddAlloy(!addAlloy)}
-                      />
-                    </Tooltip> */}
-                  </div>
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Size</Text>}
-                  name='size'
-                  required={true}
-                  rules={[{ required: true, message: 'Please select size!' }]}
-                >
-                  <div className='flex items-center space-x-2'>
-                    <CustomSelect
-                      list={sizes}
-                      placeholder='Select Size'
-                      name='inches'
-                      value={alloySize}
-                      defaultValue={alloySize}
-                      onChange={setAlloySize}
-                      className='flex-1'
-                    />
-                    {/* <Tooltip title='Add New Size'>
-                      <Button
-                        type='primary'
-                        icon={<PlusOutlined />}
-                        onClick={() => setAddSize(!addSize)}
-                      />
-                    </Tooltip> */}
-                  </div>
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>PCD</Text>}
-                  name='pcd'
-                  required={true}
-                  rules={[{ required: true, message: 'Please select PCD!' }]}
-                >
-                  <div className='flex items-center space-x-2'>
-                    <CustomSelect
-                      list={pcds}
-                      placeholder='Select PCD'
-                      name='pcd'
-                      value={pcd}
-                      defaultValue={pcd}
-                      onChange={setPcd}
-                      className='flex-1'
-                    />
-                    {/* <Tooltip title='Add New PCD'>
-                      <Button
-                        type='primary'
-                        icon={<PlusOutlined />}
-                        onClick={() => setAddPcd(!addPcd)}
-                      />
-                    </Tooltip> */}
-                  </div>
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Holes</Text>}
-                  name='holes'
-                  required={true}
-                  rules={[{ required: true, message: 'Please select holes!' }]}
-                >
-                  <div className='flex items-center space-x-2'>
-                    <CustomSelect
-                      list={holes}
-                      placeholder='Select Holes'
-                      name='holes'
-                      value={selectedHole}
-                      defaultValue={selectedHole}
-                      onChange={setSelectedHole}
-                      className='flex-1'
-                    />
-                    {/* <Tooltip title='Add New Holes'>
-                      <Button
-                        type='primary'
-                        icon={<PlusOutlined />}
-                        onClick={() => setAddHole(!addHole)}
-                      />
-                    </Tooltip> */}
-                  </div>
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Finish</Text>}
-                  name='finish'
-                  required={true}
-                  rules={[{ required: true, message: 'Please select finish!' }]}
-                >
-                  <div className='flex items-center space-x-2'>
-                    <CustomSelect
-                      list={finish}
-                      placeholder='Select Finish'
-                      name='finish'
-                      value={selectedFinish}
-                      defaultValue={selectedFinish}
-                      onChange={setSelectedFinish}
-                      className='flex-1'
-                    />
-                    {/* <Tooltip title='Add New Finish'>
-                      <Button
-                        type='primary'
-                        icon={<PlusOutlined />}
-                        onClick={() => setAddFinish(!addFinish)}
-                      />
-                    </Tooltip> */}
-                  </div>
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Number of Alloys</Text>}
-                  name='noOfAlloys'
-                  required={true}
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please input number of alloys!'
-                    }
-                  ]}
-                >
-                  <Input
-                    placeholder='Enter Number of Alloys'
-                    value={alloyWarranty.no_of_alloys}
-                    defaultValue={alloyWarranty.no_of_alloys}
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        no_of_alloys: e.target.value
-                      })
-                    }
-                    bordered={false}
+          <div className='step-content'>
+            <div className='step-header'>
+              <SettingOutlined className='step-icon' />
+              <Title level={3} className='step-title'>
+                Alloy Wheel Specifications
+              </Title>
+              <Text className='step-description'>
+                Select your alloy wheel details
+              </Text>
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Alloy Model</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <CustomSelect
+                size='large'
+                list={alloys}
+                placeholder='Select alloy model'
+                name='modalName'
+                value={alloyModal}
+                onChange={setAlloyModal}
+                className='form-select'
+              />
+            </div>
+
+            <Row gutter={[8, 0]}>
+              <Col xs={24} sm={12}>
+                <div className='form-group'>
+                  <label className='form-label'>
+                    <Text strong>Size (Inches)</Text>
+                    <Text type='danger'> *</Text>
+                  </label>
+                  <CustomSelect
+                    size='large'
+                    list={inches}
+                    placeholder='Select size'
+                    name='inches'
+                    value={alloyInches}
+                    onChange={setAlloyInches}
+                    className='form-select'
                   />
-                </Form.Item>
+                </div>
+              </Col>
+              <Col xs={24} sm={12}>
+                <div className='form-group'>
+                  <label className='form-label'>
+                    <Text strong>PCD</Text>
+                    <Text type='danger'> *</Text>
+                  </label>
+                  <CustomSelect
+                    size='large'
+                    list={pcds}
+                    placeholder='Select PCD'
+                    name='pcd'
+                    value={alloyPcd}
+                    onChange={setAlloyPcd}
+                    className='form-select'
+                  />
+                </div>
               </Col>
             </Row>
 
-            {/* Add modals appear as needed */}
-            {addAlloy && renderAddAlloyModal()}
-            {addSize && renderAddSizeModal()}
-            {addPcd && renderAddPcdModal()}
-            {addHole && renderAddHoleModal()}
-            {addFinish && renderAddFinishModal()}
-          </Card>
+            <Row gutter={[8, 0]}>
+              <Col xs={24} sm={12}>
+                <div className='form-group'>
+                  <label className='form-label'>
+                    <Text strong>Number of Holes</Text>
+                    <Text type='danger'> *</Text>
+                  </label>
+                  <CustomSelect
+                    size='large'
+                    list={holes}
+                    placeholder='Select holes'
+                    name='holes'
+                    value={alloyHoles}
+                    onChange={setAlloyHoles}
+                    className='form-select'
+                  />
+                </div>
+              </Col>
+              <Col xs={24} sm={12}>
+                <div className='form-group'>
+                  <label className='form-label'>
+                    <Text strong>Finish</Text>
+                    <Text type='danger'> *</Text>
+                  </label>
+                  <CustomSelect
+                    size='large'
+                    list={finishes}
+                    placeholder='Select finish'
+                    name='finish'
+                    value={alloyFinish}
+                    onChange={setAlloyFinish}
+                    className='form-select'
+                  />
+                </div>
+              </Col>
+            </Row>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Number of Alloys</Text>
+              </label>
+              <InputNumber
+                size='large'
+                value={alloyWarranty.no_of_alloys}
+                onChange={value =>
+                  setAlloyWarranty(prev => ({ ...prev, no_of_alloys: value }))
+                }
+                min={1}
+                max={10}
+                className='form-input'
+                style={{ width: '100%' }}
+              />
+            </div>
+          </div>
         )
+
       case 3:
         return (
-          <Card className='step-card' title='Vehicle Details'>
-            <Row gutter={[24, 16]}>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Vehicle Number</Text>}
-                  name='vehicleNumber'
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please input vehicle number!'
-                    }
-                  ]}
-                >
-                  <Input
-                    placeholder='Enter Vehicle Number'
-                    value={alloyWarranty.vehicle_no}
-                    defaultValue={alloyWarranty.vehicle_no}
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        vehicle_no: e.target.value
-                      })
-                    }
-                    bordered={false}
-                  />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={24}>
-                <Form.Item
-                  label={<Text strong>Vehicle Model</Text>}
-                  name='vehicleModel'
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Please input vehicle model!'
-                    }
-                  ]}
-                >
-                  <Input
-                    placeholder='Enter Vehicle Model'
-                    value={alloyWarranty.vehicle_modal}
-                    defaultValue={alloyWarranty.vehicle_modal}
-                    onChange={e =>
-                      setAlloyWarranty({
-                        ...alloyWarranty,
-                        vehicle_modal: e.target.value
-                      })
-                    }
-                    bordered={false}
-                  />
-                </Form.Item>
-              </Col>
-            </Row>
-          </Card>
+          <div className='step-content'>
+            <div className='step-header'>
+              <CarOutlined className='step-icon' />
+              <Title level={3} className='step-title'>
+                Vehicle Information
+              </Title>
+              <Text className='step-description'>
+                Enter your vehicle details
+              </Text>
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Vehicle Number</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Input
+                size='large'
+                placeholder='e.g., KA01AB1234'
+                value={alloyWarranty.vehicle_no}
+                onChange={e =>
+                  setAlloyWarranty(prev => ({
+                    ...prev,
+                    vehicle_no: e.target.value.toUpperCase()
+                  }))
+                }
+                className='form-input'
+              />
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Vehicle Model</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Input
+                size='large'
+                placeholder='e.g., Mahindra Thar, Hyundai Creta'
+                value={alloyWarranty.vehicle_model}
+                onChange={e =>
+                  setAlloyWarranty(prev => ({
+                    ...prev,
+                    vehicle_model: e.target.value
+                  }))
+                }
+                className='form-input'
+              />
+            </div>
+          </div>
         )
+
       case 4:
-        // Review and submit step
         return (
-          <Card
-            className='step-card'
-            title={<Title level={3}>Review & Submit</Title>}
-          >
-            <div className='review-summary'>
-              <Divider orientation='left'>
-                <Title level={4}>Customer Information</Title>
-              </Divider>
-              <Row gutter={[24, 24]}>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Customer Name</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.customer_name || '—'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Mobile Number</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.mobile_no || '—'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Email</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.customer_email || 'Not provided'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Date of Purchase</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.dop || '—'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Dealer</Text>
-                    <Text strong className='info-value'>
-                      {dealers?.find(d => d.id === selectedDealer)?.name ||
-                        'Not selected'}
-                    </Text>
-                  </div>
-                </Col>
-              </Row>
+          <div className='step-content'>
+            <div className='step-header'>
+              <CheckCircleOutlined className='step-icon' />
+              <Title level={3} className='step-title'>
+                Review & Submit
+              </Title>
+              <Text className='step-description'>
+                Please review your information before submitting
+              </Text>
+            </div>
 
-              <Divider orientation='left'>
-                <Title level={4}>Warranty Card Details</Title>
-              </Divider>
-              <Row gutter={[24, 24]}>
-                <Col xs={24} sm={12}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Warranty Card Number</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.warranty_card_no || '—'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Warranty Card Image</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.warranty_card_image
-                        ? 'Uploaded'
-                        : 'Not uploaded'}
-                    </Text>
-                  </div>
-                </Col>
-              </Row>
+            <div className='review-section'>
+              <div className='review-card'>
+                <Title level={5}>Customer Information</Title>
+                <div className='review-item'>
+                  <Text type='secondary'>Name:</Text>
+                  <Text strong>{alloyWarranty.customer_name}</Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Mobile:</Text>
+                  <Text strong>{alloyWarranty.mobile_no}</Text>
+                </div>
+              </div>
 
-              <Divider orientation='left'>
-                <Title level={4}>Alloy Wheel Details</Title>
-              </Divider>
-              <Row gutter={[24, 24]}>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Alloy Model</Text>
-                    <Text strong className='info-value'>
-                      {alloys?.find(a => a.id === alloyModal)?.modalName ||
-                        'Not selected'}
-                    </Text>
+              <div className='review-card'>
+                <Title level={5}>Warranty Details</Title>
+                <div className='review-item'>
+                  <Text type='secondary'>Card Number:</Text>
+                  <Text strong>{alloyWarranty.warranty_card_no}</Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Date of Purchase:</Text>
+                  <Text strong>{alloyWarranty.dop}</Text>
+                </div>
+                {alloyWarranty.amount && (
+                  <div className='review-item'>
+                    <Text type='secondary'>Amount:</Text>
+                    <Text strong>₹{alloyWarranty.amount}</Text>
                   </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Size</Text>
-                    <Text strong className='info-value'>
-                      {sizes?.find(s => s.id === alloySize)?.inches ||
-                        'Not selected'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>PCD</Text>
-                    <Text strong className='info-value'>
-                      {pcds?.find(p => p.id === pcd)?.pcd || 'Not selected'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Holes</Text>
-                    <Text strong className='info-value'>
-                      {holes?.find(h => h.id === selectedHole)?.holes ||
-                        'Not selected'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Finish</Text>
-                    <Text strong className='info-value'>
-                      {finish?.find(f => f.id === selectedFinish)?.finish ||
-                        'Not selected'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12} md={8}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Number of Alloys</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.no_of_alloys || '—'}
-                    </Text>
-                  </div>
-                </Col>
-              </Row>
+                )}
+              </div>
 
-              <Divider orientation='left'>
-                <Title level={4}>Vehicle Details</Title>
-              </Divider>
-              <Row gutter={[24, 24]}>
-                <Col xs={24} sm={12}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Vehicle Number</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.vehicle_no || '—'}
-                    </Text>
-                  </div>
-                </Col>
-                <Col xs={24} sm={12}>
-                  <div className='info-item'>
-                    <Text type='secondary'>Vehicle Model</Text>
-                    <Text strong className='info-value'>
-                      {alloyWarranty.vehicle_modal || '—'}
-                    </Text>
-                  </div>
-                </Col>
-              </Row>
+              <div className='review-card'>
+                <Title level={5}>Alloy Specifications</Title>
+                <div className='review-item'>
+                  <Text type='secondary'>Model:</Text>
+                  <Text strong>
+                    {alloys.find(a => a.id == alloyModal)?.modalName ||
+                      alloyModal}
+                  </Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Size:</Text>
+                  <Text strong>
+                    {inches.find(i => i.id == alloyInches)?.inches ||
+                      alloyInches}
+                    "
+                  </Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>PCD:</Text>
+                  <Text strong>
+                    {pcds.find(p => p.id == alloyPcd)?.pcd || alloyPcd}
+                  </Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Holes:</Text>
+                  <Text strong>
+                    {holes.find(h => h.id == alloyHoles)?.holes || alloyHoles}
+                  </Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Finish:</Text>
+                  <Text strong>
+                    {finishes.find(f => f.id == alloyFinish)?.finish ||
+                      alloyFinish}
+                  </Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Quantity:</Text>
+                  <Text strong>{alloyWarranty.no_of_alloys}</Text>
+                </div>
+              </div>
 
-              <div className='text-center mt-8 review-notice-container'>
-                <Paragraph className='review-notice'>
-                  <InfoCircleOutlined className='mr-2' />
-                  Please review your information carefully before submitting.
-                </Paragraph>
+              <div className='review-card'>
+                <Title level={5}>Vehicle Information</Title>
+                <div className='review-item'>
+                  <Text type='secondary'>Number:</Text>
+                  <Text strong>{alloyWarranty.vehicle_no}</Text>
+                </div>
+                <div className='review-item'>
+                  <Text type='secondary'>Model:</Text>
+                  <Text strong>{alloyWarranty.vehicle_model}</Text>
+                </div>
               </div>
             </div>
-          </Card>
+          </div>
         )
+
       default:
         return null
     }
   }
 
-  // Add modals rendering functions
-  const renderAddAlloyModal = () => (
-    <Card className='add-modal-card'>
-      <Title level={4}>Add New Alloy</Title>
-      <Row gutter={[24, 16]}>
-        <Col xs={24} md={12}>
-          <Form.Item
-            label={<Text strong>Select Brand</Text>}
-            name='alloy-brand'
-            rules={[{ required: true, message: 'Please select brand!' }]}
-          >
-            <CustomSelect
-              list={brands}
-              placeholder='Select Brand'
-              name='brandName'
-              onChange={setAlloyBrand}
-            />
-          </Form.Item>
-        </Col>
-        <Col xs={24} md={12}>
-          <Form.Item
-            label={<Text strong>Model Name</Text>}
-            name='modal-name'
-            rules={[{ required: true, message: 'Please input model name!' }]}
-          >
-            <Input
-              placeholder='Enter Alloy Model Name'
-              value={alloyModalName}
-              onChange={e => setAlloyModalName(e.target.value)}
-            />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <div className='flex justify-end space-x-3'>
-            <Button onClick={() => setAddAlloy(false)}>Cancel</Button>
-            <Button type='primary' onClick={handleAlloyAdd}>
-              Add Alloy
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Card>
-  )
-
-  const renderAddSizeModal = () => (
-    <Card className='add-modal-card'>
-      <Title level={4}>Add New Size</Title>
-      <Row gutter={[24, 16]}>
-        <Col xs={24} md={12}>
-          <Form.Item
-            label={<Text strong>Size (Inches)</Text>}
-            name='add-size'
-            rules={[{ required: true, message: 'Please input size!' }]}
-          >
-            <Input
-              placeholder='Enter Size in Inches'
-              value={inches}
-              onChange={e => setInches(e.target.value)}
-            />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <div className='flex justify-end space-x-3'>
-            <Button onClick={() => setAddSize(false)}>Cancel</Button>
-            <Button type='primary' onClick={handleSizeAdd}>
-              Add Size
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Card>
-  )
-
-  const renderAddPcdModal = () => (
-    <Card className='add-modal-card'>
-      <Title level={4}>Add New PCD</Title>
-      <Row gutter={[24, 16]}>
-        <Col xs={24} md={12}>
-          <Form.Item
-            label={<Text strong>PCD</Text>}
-            name='add-pcd'
-            rules={[{ required: true, message: 'Please input PCD!' }]}
-          >
-            <Input
-              placeholder='Enter PCD'
-              value={pcdName}
-              onChange={e => setPcdName(e.target.value)}
-            />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <div className='flex justify-end space-x-3'>
-            <Button onClick={() => setAddPcd(false)}>Cancel</Button>
-            <Button type='primary' onClick={handlePcdAdd}>
-              Add PCD
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Card>
-  )
-
-  const renderAddHoleModal = () => (
-    <Card className='add-modal-card'>
-      <Title level={4}>Add New Holes</Title>
-      <Row gutter={[24, 16]}>
-        <Col xs={24} md={12}>
-          <Form.Item
-            label={<Text strong>Holes</Text>}
-            name='add-holes'
-            rules={[{ required: true, message: 'Please input holes!' }]}
-          >
-            <Input
-              placeholder='Enter Holes'
-              value={holeName}
-              onChange={e => setHoleName(e.target.value)}
-            />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <div className='flex justify-end space-x-3'>
-            <Button onClick={() => setAddHole(false)}>Cancel</Button>
-            <Button type='primary' onClick={handleHolesAdd}>
-              Add Holes
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Card>
-  )
-
-  const renderAddFinishModal = () => (
-    <Card className='add-modal-card'>
-      <Title level={4}>Add New Finish</Title>
-      <Row gutter={[24, 16]}>
-        <Col xs={24} md={12}>
-          <Form.Item
-            label={<Text strong>Finish</Text>}
-            name='add-finish'
-            rules={[{ required: true, message: 'Please input finish!' }]}
-          >
-            <Input
-              placeholder='Enter Finish'
-              value={finishName}
-              onChange={e => setFinishName(e.target.value)}
-            />
-          </Form.Item>
-        </Col>
-        <Col xs={24}>
-          <div className='flex justify-end space-x-3'>
-            <Button onClick={() => setAddFinish(false)}>Cancel</Button>
-            <Button type='primary' onClick={handleFinishAdd}>
-              Add Finish
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </Card>
-  )
-
-  // OTP verification section
   const renderOtpVerification = () => (
-    <Card className=''>
-      <div className='text-center mb-6'>
-        <CheckCircleOutlined className='success-icon' />
-        <Title level={3} className='mt-3'>
-          Registration Complete
-        </Title>
-        <Text className='text-lg'>
+    <div className='otp-section'>
+      <div className='success-header'>
+        <div className='success-icon'>
+          <CheckCircleOutlined />
+        </div>
+        <Title level={3}>Registration Complete!</Title>
+        <Text className='success-description'>
           Please verify with OTP to activate your warranty
         </Text>
       </div>
 
-      {alloyWarranty.otp === '' && (
-        <div className='flex justify-center mb-6'>
+      {alloyWarranty.otp === '' ? (
+        <div className='otp-actions'>
           <Button
             type='primary'
-            onClick={generateOtp}
             size='large'
-            className='generate-otp-btn'
+            onClick={generateOtp}
+            loading={loading}
+            className='full-width-btn'
           >
-            Generate OTP
+            Send OTP to {alloyWarranty.mobile_no}
           </Button>
         </div>
+      ) : (
+        <div className='otp-verification'>
+          <div className='form-group'>
+            <label className='form-label'>
+              <Text strong>Enter OTP</Text>
+            </label>
+            <Input
+              size='large'
+              placeholder='Enter 6-digit OTP'
+              value={alloyWarranty.userOtp}
+              onChange={e =>
+                setAlloyWarranty(prev => ({ ...prev, userOtp: e.target.value }))
+              }
+              maxLength={6}
+              className='form-input'
+            />
+          </div>
+
+          <div className='otp-actions'>
+            <Button
+              type='primary'
+              size='large'
+              onClick={verifyOtp}
+              loading={loading}
+              className='full-width-btn'
+            >
+              Verify & Activate Warranty
+            </Button>
+
+            <Button
+              type='link'
+              onClick={generateOtp}
+              loading={loading}
+              className='resend-btn'
+            >
+              Resend OTP
+            </Button>
+          </div>
+        </div>
       )}
-
-      <Form.Item
-        label={<Text strong>OTP Verification</Text>}
-        name='Otp'
-        rules={[{ required: true, message: 'Please input the OTP!' }]}
-      >
-        <Input.OTP
-          length={6}
-          value={alloyWarranty.otp}
-          onChange={value => {
-            console.log('OTP onChange:', value)
-            setAlloyWarranty({
-              ...alloyWarranty,
-              otp: value
-            })
-          }}
-          size='large'
-          className='otp-input'
-          placeholder='******'
-          autoFocus
-        />
-      </Form.Item>
-
-      <div className='flex justify-center mt-5'>
-        <Button
-          type='primary'
-          onClick={verifyOtp}
-          size='large'
-          className='verify-otp-btn'
-        >
-          Verify OTP
-        </Button>
-      </div>
-    </Card>
+    </div>
   )
 
   return (
-    <>
-      <div className='container mx-auto'>
-        <div className='py-10 px-20 hidden md:block'>
-          <Steps size='small' current={currentStep} direction='horizontal'>
-            <Step title='Customer Details' />
-            <Step title='Warranty Card' />
-            <Step title='Alloy Details' />
-            <Step title='Vehicle Details' />
-            <Step title='Review & Submit' />
-          </Steps>
-        </div>
-
-        <div className='form-content md:px-40 px-0'>
-          {checkOtp ? (
-            renderOtpVerification()
-          ) : (
-            <>
-              {renderStepContent()}
-
-              <div className='steps-action mt-14 flex justify-between'>
-                {currentStep > 0 && (
-                  <Button
-                    className='prev-button flex items-center'
-                    onClick={prevStep}
-                    size='large'
-                  >
-                    <ArrowLeftOutlined /> Previous
-                  </Button>
-                )}
-                {currentStep === 0 && <div></div>}
-
-                <Button
-                  type='primary'
-                  className={
-                    currentStep === 4 ? 'submit-button' : 'continue-btn'
-                  }
-                  onClick={validateAndProceed}
-                  size='large'
-                >
-                  {currentStep === 4 ? 'Submit Registration' : 'Continue'}{' '}
-                  {currentStep < 4 && <ArrowRightOutlined />}
-                </Button>
+    <div className='warranty-registration'>
+      {/* Header with Plati Logo */}
+      <header className='app-header'>
+        <div className='header-content'>
+          <div className='logo-section'>
+            <img
+              src='/api/placeholder/120/40'
+              alt='PLATI India'
+              className='logo'
+              onError={e => {
+                e.target.src =
+                  'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIwIDAgMTIwIDQwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMUYyOTM3Ii8+Cjx0ZXh0IHg9IjYwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UExBVEk8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSIzNCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiIGZpbGw9IiNGRkZGRkYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklOREU8L3RleHQ+Cjwvc3ZnPgo='
+              }}
+            />
+          </div>
+          {isAuthenticated && dealerInfo && (
+            <div className='dealer-info'>
+              <Avatar icon={<UserOutlined />} />
+              <div className='dealer-details'>
+                <Text strong className='dealer-name'>
+                  {dealerInfo.dealerName}
+                </Text>
+                <Text className='dealer-contact'>{dealerInfo.mobile}</Text>
               </div>
-            </>
+            </div>
           )}
         </div>
+      </header>
 
-        {addAlloy && renderAddAlloyModal()}
-        {addSize && renderAddSizeModal()}
-        {addPcd && renderAddPcdModal()}
-        {addHole && renderAddHoleModal()}
-        {addFinish && renderAddFinishModal()}
-      </div>
-    </>
+      {/* Hero Section */}
+      <section className='hero-section'>
+        <div className='hero-content'>
+          <div className='hero-icon'>
+            <SafetyOutlined />
+          </div>
+          <Title level={2} className='hero-title'>
+            Alloy Wheel Warranty Registration
+          </Title>
+          <Text className='hero-subtitle'>
+            Secure your investment with our comprehensive warranty coverage
+          </Text>
+          <div className='hero-features'>
+            <div className='feature-item'>
+              <CheckCircleOutlined className='feature-icon' />
+              <Text>1 Year Warranty</Text>
+            </div>
+            <div className='feature-item'>
+              <CheckCircleOutlined className='feature-icon' />
+              <Text>Quality Assured</Text>
+            </div>
+            <div className='feature-item'>
+              <CheckCircleOutlined className='feature-icon' />
+              <Text>Easy Claims</Text>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className='main-content'>
+        <div className='container'>
+          {!checkOtp ? (
+            <>
+              {/* Form Content */}
+              <div className='form-container'>
+                <Card className='form-card'>{renderStepContent()}</Card>
+
+                {/* Navigation Buttons */}
+                <div className='form-actions'>
+                  {currentStep > 0 && (
+                    <Button
+                      size='large'
+                      onClick={prevStep}
+                      className='back-btn'
+                    >
+                      <ArrowLeftOutlined /> Back
+                    </Button>
+                  )}
+
+                  {currentStep < steps.length - 1 ? (
+                    <Button
+                      type='primary'
+                      size='large'
+                      onClick={nextStep}
+                      className='next-btn'
+                    >
+                      Continue <ArrowRightOutlined />
+                    </Button>
+                  ) : (
+                    <Button
+                      type='primary'
+                      size='large'
+                      onClick={handleSubmit}
+                      loading={loading}
+                      className='submit-btn'
+                    >
+                      Submit Registration
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </>
+          ) : (
+            <Card className='otp-card'>{renderOtpVerification()}</Card>
+          )}
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className='app-footer'>
+        <div className='footer-content'>
+          <div className='footer-section'>
+            <Title level={5} className='footer-title'>
+              PLATI India
+            </Title>
+            <Text className='footer-text'>
+              Best Alloy Wheels Brand in India
+            </Text>
+          </div>
+          <div className='footer-section'>
+            <div className='contact-item'>
+              <PhoneOutlined className='contact-icon' />
+              <Text>+91-99157-04380</Text>
+            </div>
+            <div className='contact-item'>
+              <MailOutlined className='contact-icon' />
+              <Text>sales@platiindia.com</Text>
+            </div>
+          </div>
+        </div>
+        <Divider className='footer-divider' />
+        <div className='footer-bottom'>
+          <Text className='copyright'>
+            © 2025 Plati India. All Rights Reserved.
+          </Text>
+        </div>
+      </footer>
+    </div>
   )
 }
 

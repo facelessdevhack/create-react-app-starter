@@ -1,46 +1,57 @@
-import { Layout, Divider } from 'antd'
-import React, { useState, useEffect } from 'react'
+import { Layout, Avatar, Tooltip } from 'antd'
+import React from 'react'
 import AlloyRegistration from '../../Modules/Alloy Registration/alloyRegistration'
-import { PhoneOutlined, MailOutlined } from '@ant-design/icons'
-import { Link } from 'react-router-dom'
+import {
+  UserOutlined,
+  BellOutlined,
+  QuestionCircleOutlined,
+  PhoneOutlined,
+  MailOutlined
+} from '@ant-design/icons'
 
 const { Header, Content, Footer } = Layout
 
 const App = () => {
-  const [showMobileMenu] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const checkIfMobile = () => {
-      setIsMobile(window.innerWidth <= 768)
-    }
-
-    checkIfMobile()
-    window.addEventListener('resize', checkIfMobile)
-
-    return () => {
-      window.removeEventListener('resize', checkIfMobile)
-    }
-  }, [])
-
   return (
     <Layout className='modern-layout'>
       <Header className='modern-header'>
         <div className='header-content container mx-auto flex justify-between items-center h-full'>
           <div className='brand-logo flex items-center'>
-            <Link to='/'>
-              <img
-                src={`${process.env.PUBLIC_URL}/images/plati-logo.png`}
-                alt='Plati India Logo'
-                className='logo-image'
-              />
-            </Link>
+            <div className='logo-circle'>P</div>
+            <div className='brand-name'>PLATI WARRANTY</div>
+          </div>
+
+          <div className='header-actions flex items-center'>
+            <div className='contact-info hidden md:flex items-center mr-6'>
+              <a
+                href='tel:+919915704380'
+                className='flex items-center mr-4 text-gray-600 hover:text-red-600'
+              >
+                <PhoneOutlined className='mr-1' /> +91-99157-04380
+              </a>
+              <a
+                href='mailto:sales@platiindia.com'
+                className='flex items-center text-gray-600 hover:text-red-600'
+              >
+                <MailOutlined className='mr-1' /> sales@platiindia.com
+              </a>
+            </div>
+            <Tooltip title='Help'>
+              <QuestionCircleOutlined className='header-icon' />
+            </Tooltip>
+            <Tooltip title='Notifications'>
+              <BellOutlined className='header-icon' />
+            </Tooltip>
+            <div className='user-profile flex items-center'>
+              <span className='user-name'>Admin</span>
+              <Avatar icon={<UserOutlined />} className='user-avatar' />
+            </div>
           </div>
         </div>
       </Header>
 
       <div className='hero-section'>
-        <div className='container mx-auto px-4 md:py-10 py-0'>
+        <div className='container mx-auto px-4 py-16'>
           <div className='hero-content'>
             <h1 className='hero-title'>Alloy Wheel Warranty Registration</h1>
             <p className='hero-description'>
@@ -51,52 +62,29 @@ const App = () => {
         </div>
       </div>
 
-      <Content className='site-content'>
-        <div className='container mx-auto px-4 py-8'>
+      <Content className='w-screen'>
+        <div className='w-screen mx-auto'>
           <AlloyRegistration />
         </div>
       </Content>
 
       <Footer className='modern-footer'>
-        <div className='container mx-auto px-4 py-0'>
-          <div className='footer-content grid grid-cols-1 md:grid-cols-1 gap-8'>
-            <div className='footer-column'>
-              <div className='footer-logo'>
-                <Link to='/'>
-                  <img
-                    src={`${process.env.PUBLIC_URL}/images/plati-footer-logo.png`}
-                    alt='Plati India'
-                    className='footer-logo-image'
-                  />
-                </Link>
-              </div>
-              <div className='contact-info mt-4 text-center'>
-                <p>
-                  <strong>Phone:</strong> +91-99157-04380
-                </p>
-                <p>
-                  <strong>Email:</strong> sales@platiindia.com
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <Divider style={{ margin: '24px 0' }} />
-
-          <div className='footer-bottom flex flex-col md:flex-row justify-between items-center'>
+        <div className='container mx-auto px-4'>
+          <div className='footer-content'>
+            <div className='footer-logo'>PLATI</div>
             <div className='footer-copyright'>
               © {new Date().getFullYear()} Plati India. All rights reserved.
             </div>
-            <div className='footer-legal flex space-x-4 mt-4 md:mt-0'>
-              <Link to='/' className='footer-link'>
-                Privacy Policy
-              </Link>
-              <Link to='/' className='footer-link'>
-                Terms of Service
-              </Link>
-              <Link to='/' className='footer-link'>
-                Sitemap
-              </Link>
+            <div className='footer-links'>
+              <a href='#' className='footer-link'>
+                Find a Dealer
+              </a>
+              <a href='#' className='footer-link'>
+                Become a Dealer
+              </a>
+              <a href='#' className='footer-link'>
+                Contact Us
+              </a>
             </div>
           </div>
         </div>
