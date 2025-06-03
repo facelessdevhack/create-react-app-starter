@@ -1,8 +1,27 @@
 import axios from 'axios'
 
+// Ensure the API URL is properly formatted as an absolute URL
+const getApiBaseUrl = () => {
+  const apiUrl = process.env.REACT_APP_API_URL
+
+  // If no API URL is provided, use localhost for development
+  if (!apiUrl) {
+    return 'http://localhost:5000/api'
+  }
+
+  // If the URL doesn't start with http/https, it might be treated as relative
+  // Ensure it's treated as absolute
+  if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
+    // For production, assume https
+    return `https://${apiUrl}`
+  }
+
+  return apiUrl
+}
+
 // Create a new client
 const client = axios.create({
-  baseURL: process.env.REACT_APP_API_URL,
+  baseURL: getApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json'
   }

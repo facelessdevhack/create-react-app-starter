@@ -1,8 +1,26 @@
 import axios from 'axios'
 
+// Ensure the API URL is properly formatted as an absolute URL
+const getApiBaseUrl = () => {
+  const apiUrl = process.env.REACT_APP_API_URL
+
+  // If no API URL is provided, use localhost for development
+  if (!apiUrl) {
+    return 'http://localhost:5000/api'
+  }
+
+  // If the URL doesn't start with http/https, it might be treated as relative
+  // Ensure it's treated as absolute
+  if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
+    // For production, assume https
+    return `https://${apiUrl}`
+  }
+
+  return apiUrl
+}
+
 // Base API configuration
-const API_BASE_URL =
-  process.env.REACT_APP_API_URL || 'http://localhost:5000/api'
+const API_BASE_URL = getApiBaseUrl()
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -14,7 +32,10 @@ const apiClient = axios.create({
 // Add request interceptor to include auth token
 apiClient.interceptors.request.use(
   config => {
-    const token = localStorage.getItem('authToken')
+    // Use the same token key as in client.js for consistency
+    const token =
+      localStorage.getItem('dealer_token') ||
+      sessionStorage.getItem('dealer_token')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
@@ -30,11 +51,19 @@ apiClient.interceptors.response.use(
   response => response,
   error => {
     if (error.response?.status === 401) {
-      // Token expired or invalid
-      localStorage.removeItem('authToken')
+      // Token expired or invalid - clear all auth data consistently
+      localStorage.removeItem('dealer_token')
+      localStorage.removeItem('dealer_info')
+      sessionStorage.removeItem('dealer_token')
+      sessionStorage.removeItem('dealer_info')
+      localStorage.removeItem('authToken') // Legacy cleanup
       localStorage.removeItem('isAuthenticated')
       localStorage.removeItem('user')
-      window.location.href = '/login'
+
+      // Redirect to login if not already there
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login'
+      }
     }
     return Promise.reject(error)
   }
