@@ -246,11 +246,12 @@ const AlloyRegistration = () => {
       .then(res => {
         console.log('OTP updated successfully:', res)
 
-        // Send OTP via SMS
+        // Send OTP via backend SMS API
         client
-          .get(
-            `https://prpsms.co.in/API/SendMsg.aspx?uname=20191618&pass=U5JM1G99&send=PLATII&dest=+91${alloyWarranty.mobile_no}&msg=${otp} is the OTP for Online Registration Process at Plati India Pvt. Ltd&priority=1`
-          )
+          .post('/sms/send-otp', {
+            mobile_no: alloyWarranty.mobile_no,
+            otp: otp
+          })
           .then(res => {
             console.log('OTP SMS sent successfully:', res)
             message.success('OTP sent to your mobile number')
@@ -304,11 +305,11 @@ const AlloyRegistration = () => {
       .then(res => {
         console.log('OTP verification successful:', res)
 
-        // Send confirmation SMS
+        // Send confirmation SMS via backend API
         client
-          .get(
-            `https://prpsms.co.in/API/SendMsg.aspx?uname=20191618&pass=U5JM1G99&send=PLATII&dest=+91${alloyWarranty.mobile_no}&msg=Thank you for buying Plati Wheels. Your warranty is registered with us&priority=1`
-          )
+          .post('/sms/send-confirmation', {
+            mobile_no: alloyWarranty.mobile_no
+          })
           .then(res => {
             console.log('SMS confirmation sent:', res)
           })
@@ -409,28 +410,27 @@ const AlloyRegistration = () => {
     return false // Prevent default upload behavior
   }
 
-  // Get the current image URL (simplified since proxy URLs are reliable)
+  // Get the current image URL - now handles both absolute and relative URLs
   const getImageUrl = () => {
     const imageUrl = alloyWarranty.warranty_card_image
     console.log('=== Image URL Debug ===')
     console.log('Raw image URL from state:', imageUrl)
-    console.log('Client base URL:', client.defaults.baseURL)
 
     if (!imageUrl) {
       console.log('No image URL found')
       return null
     }
 
-    // If it's already a full URL, return as is
+    // If it's already a full URL (production), return as is
     if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
-      console.log('Using full URL:', imageUrl)
+      console.log('Using absolute URL:', imageUrl)
       return imageUrl
     }
 
-    // If it's a relative URL, construct full URL using client base URL
+    // If it's a relative URL (development fallback), construct full URL using client base URL
     const baseURL = client.defaults.baseURL
     const fullUrl = `${baseURL}${imageUrl}`
-    console.log('Constructed full URL:', fullUrl)
+    console.log('Constructed full URL from relative:', fullUrl)
     console.log('Base URL:', baseURL)
     console.log('Relative URL:', imageUrl)
     console.log('=== End Image URL Debug ===')
