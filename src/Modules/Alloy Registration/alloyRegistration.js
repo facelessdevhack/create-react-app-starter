@@ -72,9 +72,11 @@ const AlloyRegistration = () => {
     amount: '',
     otp: '',
     warranty_card_image: null,
-    invoice_image: null,
     id: null
   })
+
+  // Upload states
+  const [uploadingWarrantyCard, setUploadingWarrantyCard] = useState(false)
 
   const steps = [
     {
@@ -149,6 +151,10 @@ const AlloyRegistration = () => {
           message.error(
             'Please enter warranty card number and date of purchase'
           )
+          return false
+        }
+        if (!alloyWarranty.warranty_card_image) {
+          message.error('Please upload warranty card image')
           return false
         }
         break
@@ -324,6 +330,122 @@ const AlloyRegistration = () => {
       })
   }
 
+  // Handle warranty card image upload
+  const handleWarrantyCardUpload = async file => {
+    setUploadingWarrantyCard(true)
+
+    try {
+      console.log('Uploading file:', file)
+      console.log('File details:', {
+        name: file.name,
+        size: file.size,
+        type: file.type
+      })
+
+      const formData = new FormData()
+      // Use 'file' as field name for the new endpoint
+      formData.append('file', file)
+      // Add bucket and folder parameters
+      formData.append('bucket', 'warranty-images')
+      formData.append('folder', 'warranty-cards')
+
+      console.log('Making request to:', '/upload/storj-v2')
+
+      const response = await client.post('/upload/storj-v2', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      })
+
+      console.log('Upload response:', response)
+      console.log('Upload response data:', response.data)
+
+      // New endpoint returns structured response with success flag
+      if (
+        response.data &&
+        response.data.success &&
+        response.data.data &&
+        response.data.data.length > 0
+      ) {
+        const uploadedFile = response.data.data[0]
+        console.log('Uploaded file object:', uploadedFile)
+
+        // Store the image URL (proxy URL is reliable, no need for complex metadata)
+        setAlloyWarranty(prev => ({
+          ...prev,
+          warranty_card_image: uploadedFile.fileUrl
+        }))
+        message.success('Warranty card image uploaded successfully!')
+        return false // Prevent default upload behavior
+      } else {
+        console.error('Unexpected response format:', response.data)
+        throw new Error(
+          response.data?.message || 'Upload failed - unexpected response format'
+        )
+      }
+    } catch (error) {
+      console.error('Warranty card upload error:', error)
+      console.error('Error response:', error.response?.data)
+      console.error('Error status:', error.response?.status)
+      console.error('Error message:', error.message)
+
+      let errorMessage = 'Failed to upload warranty card image'
+
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message
+      } else if (error.response?.status === 400) {
+        errorMessage = 'Invalid file format or missing file'
+      } else if (error.response?.status === 500) {
+        errorMessage = 'Server error during upload'
+      } else if (error.message) {
+        errorMessage = error.message
+      }
+
+      message.error(errorMessage)
+    } finally {
+      setUploadingWarrantyCard(false)
+    }
+
+    return false // Prevent default upload behavior
+  }
+
+  // Get the current image URL (simplified since proxy URLs are reliable)
+  const getImageUrl = () => {
+    const imageUrl = alloyWarranty.warranty_card_image
+    console.log('=== Image URL Debug ===')
+    console.log('Raw image URL from state:', imageUrl)
+    console.log('Client base URL:', client.defaults.baseURL)
+
+    if (!imageUrl) {
+      console.log('No image URL found')
+      return null
+    }
+
+    // If it's already a full URL, return as is
+    if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+      console.log('Using full URL:', imageUrl)
+      return imageUrl
+    }
+
+    // If it's a relative URL, construct full URL using client base URL
+    const baseURL = client.defaults.baseURL
+    const fullUrl = `${baseURL}${imageUrl}`
+    console.log('Constructed full URL:', fullUrl)
+    console.log('Base URL:', baseURL)
+    console.log('Relative URL:', imageUrl)
+    console.log('=== End Image URL Debug ===')
+    return fullUrl
+  }
+
+  // Remove warranty card image
+  const removeWarrantyCardImage = () => {
+    setAlloyWarranty(prev => ({
+      ...prev,
+      warranty_card_image: null
+    }))
+    message.success('Warranty card image removed')
+  }
+
   const renderStepContent = () => {
     switch (currentStep) {
       case 0:
@@ -389,7 +511,7 @@ const AlloyRegistration = () => {
                 Warranty Card Details
               </Title>
               <Text className='step-description'>
-                Provide warranty card information
+                Provide warranty card information and upload images
               </Text>
             </div>
 
@@ -451,6 +573,73 @@ const AlloyRegistration = () => {
                 }
                 parser={value => value.replace(/₹\s?|(,*)/g, '')}
               />
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Warranty Card Image</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Text
+                type='secondary'
+                style={{ display: 'block', marginBottom: '8px' }}
+              >
+                Upload a clear photo of your warranty card
+              </Text>
+
+              {!alloyWarranty.warranty_card_image ? (
+                <Dragger
+                  name='warranty_card'
+                  multiple={false}
+                  accept='image/*'
+                  beforeUpload={handleWarrantyCardUpload}
+                  showUploadList={false}
+                  className='upload-dragger'
+                >
+                  <p className='ant-upload-drag-icon'>
+                    <InboxOutlined />
+                  </p>
+                  <p className='ant-upload-text'>
+                    {uploadingWarrantyCard
+                      ? 'Uploading...'
+                      : 'Click or drag warranty card image to upload'}
+                  </p>
+                  <p className='ant-upload-hint'>
+                    Support for JPG, PNG, JPEG files. Max size 5MB.
+                  </p>
+                </Dragger>
+              ) : (
+                <div className='uploaded-image-preview'>
+                  <img
+                    src={getImageUrl()}
+                    alt='Warranty Card'
+                    style={{
+                      width: '100%',
+                      maxWidth: '300px',
+                      height: 'auto',
+                      borderRadius: '8px',
+                      border: '1px solid #d9d9d9'
+                    }}
+                    onError={e => {
+                      console.error('Image failed to load:', e.target.src)
+                      console.error('Error event:', e)
+                    }}
+                    onLoad={() => {
+                      console.log('Image loaded successfully:', getImageUrl())
+                    }}
+                  />
+                  <div style={{ marginTop: '8px' }}>
+                    <Button
+                      type='primary'
+                      size='small'
+                      onClick={removeWarrantyCardImage}
+                      danger
+                    >
+                      Remove Image
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )
@@ -672,6 +861,34 @@ const AlloyRegistration = () => {
                     <Text strong>₹{alloyWarranty.amount}</Text>
                   </div>
                 )}
+                {alloyWarranty.warranty_card_image && (
+                  <div className='review-item'>
+                    <Text type='secondary'>Warranty Card Image:</Text>
+                    <div style={{ marginTop: '8px' }}>
+                      <img
+                        src={getImageUrl()}
+                        alt='Warranty Card'
+                        style={{
+                          width: '100%',
+                          maxWidth: '200px',
+                          height: 'auto',
+                          borderRadius: '4px',
+                          border: '1px solid #d9d9d9'
+                        }}
+                        onError={e => {
+                          console.error('Image failed to load:', e.target.src)
+                          console.error('Error event:', e)
+                        }}
+                        onLoad={() => {
+                          console.log(
+                            'Review image loaded successfully:',
+                            getImageUrl()
+                          )
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className='review-card'>
@@ -810,13 +1027,9 @@ const AlloyRegistration = () => {
         <div className='header-content'>
           <div className='logo-section'>
             <img
-              src='/api/placeholder/120/40'
+              src='/images/plati-logo.png'
               alt='PLATI India'
-              className='logo'
-              onError={e => {
-                e.target.src =
-                  'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIwIDAgMTIwIDQwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMUYyOTM3Ii8+Cjx0ZXh0IHg9IjYwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UExBVEk8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSIzNCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiIGZpbGw9IiNGRkZGRkYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklOREU8L3RleHQ+Cjwvc3ZnPgo='
-              }}
+              className='w-24 h-10'
             />
           </div>
           {isAuthenticated && dealerInfo && (
@@ -916,9 +1129,13 @@ const AlloyRegistration = () => {
       <footer className='app-footer'>
         <div className='footer-content'>
           <div className='footer-section'>
-            <Title level={5} className='footer-title'>
-              PLATI India
-            </Title>
+            <div className='flex items-center w-full justify-center'>
+              <img
+                src='/images/plati-logo.png'
+                alt='PLATI India'
+                className='w-24 h-10'
+              />
+            </div>
             <Text className='footer-text'>
               Best Alloy Wheels Brand in India
             </Text>

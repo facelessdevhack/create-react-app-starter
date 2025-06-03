@@ -6,7 +6,7 @@ const getApiBaseUrl = () => {
 
   // If no API URL is provided, use localhost for development
   if (!apiUrl) {
-    return 'http://localhost:5000/api'
+    return 'http://localhost:4000/v1'
   }
 
   // If the URL doesn't start with http/https, it might be treated as relative

@@ -50,7 +50,7 @@
    HEADER SECTION
 ======================================== */
 .app-header {
-  background: var(--plati-primary);
+  background: var(--plati-surface);
   border-bottom: 2px solid var(--plati-accent);
   padding: var(--spacing-md) 0;
   position: sticky;
@@ -74,11 +74,20 @@
   object-fit: contain;
 }
 
+.header-logo-text {
+  color: var(--plati-primary) !important;
+  margin: 0 !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+}
+
 .dealer-info {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  color: white;
+  color: var(--plati-text-primary);
 }
 
 .dealer-details {
@@ -88,13 +97,13 @@
 }
 
 .dealer-name {
-  color: white !important;
+  color: var(--plati-text-primary) !important;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .dealer-contact {
-  color: var(--plati-text-muted) !important;
+  color: var(--plati-text-secondary) !important;
   font-size: 0.75rem;
 }
 
@@ -102,6 +111,10 @@
 @media (max-width: 640px) {
   .header-content {
     padding: 0 var(--spacing-sm);
+  }
+  
+  .header-logo-text {
+    font-size: 1.25rem !important;
   }
   
   .dealer-details {
@@ -720,10 +733,12 @@
    FOOTER SECTION
 ======================================== */
 .app-footer {
-  background: var(--plati-primary);
-  color: white;
+  background: var(--plati-surface);
+  color: var(--plati-text-primary);
   padding: var(--spacing-2xl) 0 var(--spacing-lg);
   margin-top: var(--spacing-2xl);
+  border-top: 2px solid var(--plati-accent);
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .footer-content {
@@ -742,14 +757,14 @@
 }
 
 .footer-title {
-  color: white !important;
+  color: var(--plati-primary) !important;
   font-size: 1.125rem !important;
   font-weight: 600 !important;
   margin-bottom: var(--spacing-sm) !important;
 }
 
 .footer-text {
-  color: var(--plati-text-muted) !important;
+  color: var(--plati-text-secondary) !important;
   font-size: 0.875rem;
 }
 
@@ -757,7 +772,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  color: var(--plati-text-muted);
+  color: var(--plati-text-secondary);
   font-size: 0.875rem;
 }
 
@@ -767,7 +782,7 @@
 }
 
 .footer-divider {
-  border-color: var(--plati-secondary) !important;
+  border-color: var(--plati-border) !important;
   margin: var(--spacing-lg) 0 var(--spacing-md) !important;
 }
 
@@ -779,7 +794,7 @@
 }
 
 .copyright {
-  color: var(--plati-text-muted) !important;
+  color: var(--plati-text-secondary) !important;
   font-size: 0.75rem;
 }
 
@@ -943,8 +958,91 @@
 
 /* Date input calendar icon styling */
 .ant-input[type="date"]::-webkit-calendar-picker-indicator {
-  color: var(--plati-accent);
+  opacity: 0.6;
   cursor: pointer;
-  background: transparent;
-  filter: invert(47%) sepia(98%) saturate(2618%) hue-rotate(209deg) brightness(97%) contrast(98%);
+}
+
+/* ========================================
+   IMAGE UPLOAD COMPONENTS
+======================================== */
+.upload-dragger {
+  border: 2px dashed var(--plati-border) !important;
+  border-radius: var(--border-radius) !important;
+  background: var(--plati-bg) !important;
+  transition: all 0.3s ease !important;
+}
+
+.upload-dragger:hover {
+  border-color: var(--plati-accent) !important;
+  background: rgba(59, 130, 246, 0.02) !important;
+}
+
+.upload-dragger.ant-upload-drag-hover {
+  border-color: var(--plati-accent) !important;
+  background: rgba(59, 130, 246, 0.05) !important;
+}
+
+.upload-dragger .ant-upload-drag-icon {
+  color: var(--plati-text-secondary) !important;
+  font-size: 2rem !important;
+  margin-bottom: var(--spacing-sm) !important;
+}
+
+.upload-dragger .ant-upload-text {
+  color: var(--plati-text-primary) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  margin-bottom: var(--spacing-xs) !important;
+}
+
+.upload-dragger .ant-upload-hint {
+  color: var(--plati-text-secondary) !important;
+  font-size: 0.875rem !important;
+}
+
+.uploaded-image-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--plati-border);
+  border-radius: var(--border-radius);
+  background: var(--plati-surface);
+}
+
+.uploaded-image-preview img {
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+}
+
+.uploaded-image-preview img:hover {
+  transform: scale(1.02);
+}
+
+/* Mobile Upload Adjustments */
+@media (max-width: 640px) {
+  .upload-dragger {
+    padding: var(--spacing-lg) var(--spacing-md) !important;
+  }
+  
+  .upload-dragger .ant-upload-drag-icon {
+    font-size: 1.5rem !important;
+  }
+  
+  .upload-dragger .ant-upload-text {
+    font-size: 0.875rem !important;
+  }
+  
+  .upload-dragger .ant-upload-hint {
+    font-size: 0.75rem !important;
+  }
+  
+  .uploaded-image-preview {
+    padding: var(--spacing-sm);
+  }
+  
+  .uploaded-image-preview img {
+    max-width: 100% !important;
+  }
 } 
