@@ -243,7 +243,7 @@ const AlloyRegistration = () => {
         // Send OTP via SMS
         client
           .get(
-            `http://164.52.195.161/API/SendMsg.aspx?uname=20191618&pass=U5JM1G99&send=PLATII&dest=+91${alloyWarranty.mobile_no}&msg=${otp} is the OTP for Online Registration Process at Plati India Pvt. Ltd&priority=1`
+            `https://prpsms.co.in/API/SendMsg.aspx?uname=20191618&pass=U5JM1G99&send=PLATII&dest=+91${alloyWarranty.mobile_no}&msg=${otp} is the OTP for Online Registration Process at Plati India Pvt. Ltd&priority=1`
           )
           .then(res => {
             console.log('OTP SMS sent successfully:', res)
@@ -301,7 +301,7 @@ const AlloyRegistration = () => {
         // Send confirmation SMS
         client
           .get(
-            `http://164.52.195.161/API/SendMsg.aspx?uname=20191618&pass=U5JM1G99&send=PLATII&dest=+91${alloyWarranty.mobile_no}&msg=Thank you for buying Plati Wheels. Your warranty is registered with us&priority=1`
+            `https://prpsms.co.in/API/SendMsg.aspx?uname=20191618&pass=U5JM1G99&send=PLATII&dest=+91${alloyWarranty.mobile_no}&msg=Thank you for buying Plati Wheels. Your warranty is registered with us&priority=1`
           )
           .then(res => {
             console.log('SMS confirmation sent:', res)
