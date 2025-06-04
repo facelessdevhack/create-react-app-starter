@@ -429,6 +429,25 @@ const AlloyRegistration = () => {
     setUploadingVehicleImage(true)
 
     try {
+      // Validate file size (5MB limit)
+      const maxSize = 5 * 1024 * 1024 // 5MB in bytes
+      if (file.size > maxSize) {
+        message.error('File size must be less than 5MB')
+        return false
+      }
+
+      // Validate file type
+      const allowedTypes = [
+        'image/jpeg',
+        'image/jpg',
+        'image/png',
+        'image/webp'
+      ]
+      if (!allowedTypes.includes(file.type)) {
+        message.error('Please upload only JPG, PNG, or WebP images')
+        return false
+      }
+
       console.log('Uploading vehicle image:', file)
       console.log('File details:', {
         name: file.name,
@@ -443,11 +462,23 @@ const AlloyRegistration = () => {
 
       console.log('Making request to:', '/upload/storj-v2')
 
+      // Show upload progress
+      message.loading('Uploading vehicle image...', 0)
+
       const response = await client.post('/upload/storj-v2', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
+        },
+        onUploadProgress: progressEvent => {
+          const percentCompleted = Math.round(
+            (progressEvent.loaded * 100) / progressEvent.total
+          )
+          console.log(`Upload progress: ${percentCompleted}%`)
         }
       })
+
+      // Hide loading message
+      message.destroy()
 
       console.log('Vehicle image upload response:', response)
 
@@ -475,13 +506,18 @@ const AlloyRegistration = () => {
     } catch (error) {
       console.error('Vehicle image upload error:', error)
 
+      // Hide loading message on error
+      message.destroy()
+
       let errorMessage = 'Failed to upload vehicle image'
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message
       } else if (error.response?.status === 400) {
         errorMessage = 'Invalid file format or missing file'
+      } else if (error.response?.status === 413) {
+        errorMessage = 'File size too large. Please upload a smaller image.'
       } else if (error.response?.status === 500) {
-        errorMessage = 'Server error during upload'
+        errorMessage = 'Server error during upload. Please try again.'
       } else if (error.message) {
         errorMessage = error.message
       }
@@ -921,67 +957,145 @@ const AlloyRegistration = () => {
               </label>
               <Text
                 type='secondary'
-                style={{ display: 'block', marginBottom: '8px' }}
+                style={{ display: 'block', marginBottom: '12px' }}
               >
-                Upload a clear photo of your vehicle with alloy wheels
+                📷 Upload a clear photo of your vehicle with alloy wheels and
+                Number Plate visible
               </Text>
+
+              <div
+                style={{
+                  backgroundColor: '#f0f8ff',
+                  padding: '8px 12px',
+                  borderRadius: '6px',
+                  marginBottom: '12px',
+                  border: '1px solid #e6f4ff'
+                }}
+              >
+                <Text style={{ fontSize: '12px', color: '#1890ff' }}>
+                  💡 <strong>Tips for best results:</strong> Take photo in good
+                  lighting • Include full vehicle view • Ensure alloy wheels are
+                  clearly visible
+                </Text>
+              </div>
 
               {!alloyWarranty.vehicle_image ? (
                 <Dragger
                   name='vehicle_image'
                   multiple={false}
-                  accept='image/*'
+                  accept='image/jpeg,image/jpg,image/png,image/webp'
                   beforeUpload={handleVehicleImageUpload}
                   showUploadList={false}
                   className='upload-dragger'
+                  disabled={uploadingVehicleImage}
+                  style={{
+                    backgroundColor: uploadingVehicleImage
+                      ? '#f5f5f5'
+                      : '#fafafa',
+                    borderColor: uploadingVehicleImage ? '#d9d9d9' : '#d9d9d9'
+                  }}
                 >
                   <p className='ant-upload-drag-icon'>
-                    <InboxOutlined />
+                    <InboxOutlined
+                      style={{
+                        color: uploadingVehicleImage ? '#bfbfbf' : '#1890ff'
+                      }}
+                    />
                   </p>
                   <p className='ant-upload-text'>
                     {uploadingVehicleImage
-                      ? 'Uploading...'
-                      : 'Click or drag vehicle image to upload'}
+                      ? '📤 Uploading vehicle image...'
+                      : '📷 Click or drag vehicle image to upload'}
                   </p>
                   <p className='ant-upload-hint'>
-                    Support for JPG, PNG, JPEG files. Max size 5MB.
+                    ✅ Supports JPG, PNG, WebP • Max 5MB • High quality
+                    preferred
                   </p>
+                  {uploadingVehicleImage && (
+                    <div style={{ marginTop: '8px' }}>
+                      <Text type='secondary' style={{ fontSize: '12px' }}>
+                        Please wait while your image is being uploaded...
+                      </Text>
+                    </div>
+                  )}
                 </Dragger>
               ) : (
                 <div className='uploaded-image-preview'>
-                  <img
-                    src={getImageUrl('vehicle')}
-                    alt='Vehicle'
+                  <div
                     style={{
+                      position: 'relative',
+                      display: 'inline-block',
                       width: '100%',
-                      maxWidth: '300px',
-                      height: 'auto',
-                      borderRadius: '8px',
-                      border: '1px solid #d9d9d9'
+                      maxWidth: '350px'
                     }}
-                    onError={e => {
-                      console.error(
-                        'Vehicle image failed to load:',
-                        e.target.src
-                      )
-                      console.error('Error event:', e)
+                  >
+                    <img
+                      src={getImageUrl('vehicle')}
+                      alt='Vehicle with Alloy Wheels'
+                      style={{
+                        width: '100%',
+                        height: 'auto',
+                        borderRadius: '12px',
+                        border: '2px solid #52c41a',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onError={e => {
+                        console.error(
+                          'Vehicle image failed to load:',
+                          e.target.src
+                        )
+                        console.error('Error event:', e)
+                        message.error(
+                          'Failed to load vehicle image. Please try uploading again.'
+                        )
+                      }}
+                      onLoad={() => {
+                        console.log(
+                          'Vehicle image loaded successfully:',
+                          getImageUrl('vehicle')
+                        )
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '8px',
+                        right: '8px',
+                        backgroundColor: '#52c41a',
+                        color: 'white',
+                        borderRadius: '50%',
+                        width: '24px',
+                        height: '24px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '12px'
+                      }}
+                    >
+                      ✓
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      marginTop: '12px',
+                      display: 'flex',
+                      gap: '8px',
+                      alignItems: 'center'
                     }}
-                    onLoad={() => {
-                      console.log(
-                        'Vehicle image loaded successfully:',
-                        getImageUrl('vehicle')
-                      )
-                    }}
-                  />
-                  <div style={{ marginTop: '8px' }}>
+                  >
                     <Button
                       type='primary'
                       size='small'
                       onClick={removeVehicleImage}
                       danger
+                      icon='🗑️'
                     >
                       Remove Image
                     </Button>
+                    <Text type='secondary' style={{ fontSize: '12px' }}>
+                      ✅ Vehicle image uploaded successfully
+                    </Text>
                   </div>
                 </div>
               )}
