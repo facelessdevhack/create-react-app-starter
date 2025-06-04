@@ -963,22 +963,6 @@ const AlloyRegistration = () => {
                 Number Plate visible
               </Text>
 
-              <div
-                style={{
-                  backgroundColor: '#f0f8ff',
-                  padding: '8px 12px',
-                  borderRadius: '6px',
-                  marginBottom: '12px',
-                  border: '1px solid #e6f4ff'
-                }}
-              >
-                <Text style={{ fontSize: '12px', color: '#1890ff' }}>
-                  💡 <strong>Tips for best results:</strong> Take photo in good
-                  lighting • Include full vehicle view • Ensure alloy wheels are
-                  clearly visible
-                </Text>
-              </div>
-
               {!alloyWarranty.vehicle_image ? (
                 <Dragger
                   name='vehicle_image'
