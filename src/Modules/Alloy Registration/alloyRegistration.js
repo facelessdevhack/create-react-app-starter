@@ -60,6 +60,10 @@ const AlloyRegistration = () => {
   const [alloyHoles, setAlloyHoles] = useState('')
   const [alloyFinish, setAlloyFinish] = useState('')
 
+  // Upload states
+  const [uploadingWarrantyCard, setUploadingWarrantyCard] = useState(false)
+  const [uploadingVehicleImage, setUploadingVehicleImage] = useState(false)
+
   // Main warranty object
   const [alloyWarranty, setAlloyWarranty] = useState({
     customer_name: '',
@@ -72,11 +76,9 @@ const AlloyRegistration = () => {
     amount: '',
     otp: '',
     warranty_card_image: null,
+    vehicle_image: null,
     id: null
   })
-
-  // Upload states
-  const [uploadingWarrantyCard, setUploadingWarrantyCard] = useState(false)
 
   const steps = [
     {
@@ -116,15 +118,23 @@ const AlloyRegistration = () => {
       client.get('/alloys/finishes')
     ])
       .then(([alloyRes, inchRes, pcdRes, holesRes, finishRes]) => {
-        setAlloys(alloyRes.data || [])
-        setInches(inchRes.data || [])
-        setPcds(pcdRes.data || [])
-        setHoles(holesRes.data || [])
-        setFinishes(finishRes.data || [])
+        // Add null checks and ensure arrays
+        setAlloys(Array.isArray(alloyRes.data) ? alloyRes.data : [])
+        setInches(Array.isArray(inchRes.data) ? inchRes.data : [])
+        setPcds(Array.isArray(pcdRes.data) ? pcdRes.data : [])
+        setHoles(Array.isArray(holesRes.data) ? holesRes.data : [])
+        setFinishes(Array.isArray(finishRes.data) ? finishRes.data : [])
       })
       .catch(err => {
         console.error('Failed to load dropdown data:', err)
-        message.error('Failed to load form data')
+        message.error('Failed to load form data. Please refresh the page.')
+
+        // Set empty arrays as fallback
+        setAlloys([])
+        setInches([])
+        setPcds([])
+        setHoles([])
+        setFinishes([])
       })
   }, [])
 
@@ -173,6 +183,10 @@ const AlloyRegistration = () => {
       case 3:
         if (!alloyWarranty.vehicle_no || !alloyWarranty.vehicle_model) {
           message.error('Please fill in all vehicle information')
+          return false
+        }
+        if (!alloyWarranty.vehicle_image) {
+          message.error('Please upload vehicle image')
           return false
         }
         break
@@ -410,10 +424,84 @@ const AlloyRegistration = () => {
     return false // Prevent default upload behavior
   }
 
+  // Handle vehicle image upload
+  const handleVehicleImageUpload = async file => {
+    setUploadingVehicleImage(true)
+
+    try {
+      console.log('Uploading vehicle image:', file)
+      console.log('File details:', {
+        name: file.name,
+        size: file.size,
+        type: file.type
+      })
+
+      const formData = new FormData()
+      formData.append('file', file)
+      formData.append('bucket', 'warranty-images')
+      formData.append('folder', 'vehicle-images')
+
+      console.log('Making request to:', '/upload/storj-v2')
+
+      const response = await client.post('/upload/storj-v2', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      })
+
+      console.log('Vehicle image upload response:', response)
+
+      if (
+        response.data &&
+        response.data.success &&
+        response.data.data &&
+        response.data.data.length > 0
+      ) {
+        const uploadedFile = response.data.data[0]
+        console.log('Uploaded vehicle image:', uploadedFile)
+
+        setAlloyWarranty(prev => ({
+          ...prev,
+          vehicle_image: uploadedFile.fileUrl
+        }))
+        message.success('Vehicle image uploaded successfully!')
+        return false
+      } else {
+        console.error('Unexpected response format:', response.data)
+        throw new Error(
+          response.data?.message || 'Upload failed - unexpected response format'
+        )
+      }
+    } catch (error) {
+      console.error('Vehicle image upload error:', error)
+
+      let errorMessage = 'Failed to upload vehicle image'
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message
+      } else if (error.response?.status === 400) {
+        errorMessage = 'Invalid file format or missing file'
+      } else if (error.response?.status === 500) {
+        errorMessage = 'Server error during upload'
+      } else if (error.message) {
+        errorMessage = error.message
+      }
+
+      message.error(errorMessage)
+    } finally {
+      setUploadingVehicleImage(false)
+    }
+
+    return false
+  }
+
   // Get the current image URL - now handles both absolute and relative URLs
-  const getImageUrl = () => {
-    const imageUrl = alloyWarranty.warranty_card_image
-    console.log('=== Image URL Debug ===')
+  const getImageUrl = (imageType = 'warranty') => {
+    const imageUrl =
+      imageType === 'vehicle'
+        ? alloyWarranty.vehicle_image
+        : alloyWarranty.warranty_card_image
+
+    console.log(`=== ${imageType} Image URL Debug ===`)
     console.log('Raw image URL from state:', imageUrl)
 
     if (!imageUrl) {
@@ -433,7 +521,7 @@ const AlloyRegistration = () => {
     console.log('Constructed full URL from relative:', fullUrl)
     console.log('Base URL:', baseURL)
     console.log('Relative URL:', imageUrl)
-    console.log('=== End Image URL Debug ===')
+    console.log(`=== End ${imageType} Image URL Debug ===`)
     return fullUrl
   }
 
@@ -444,6 +532,15 @@ const AlloyRegistration = () => {
       warranty_card_image: null
     }))
     message.success('Warranty card image removed')
+  }
+
+  // Remove vehicle image
+  const removeVehicleImage = () => {
+    setAlloyWarranty(prev => ({
+      ...prev,
+      vehicle_image: null
+    }))
+    message.success('Vehicle image removed')
   }
 
   const renderStepContent = () => {
@@ -775,7 +872,7 @@ const AlloyRegistration = () => {
                 Vehicle Information
               </Title>
               <Text className='step-description'>
-                Enter your vehicle details
+                Enter your vehicle details and upload vehicle image
               </Text>
             </div>
 
@@ -815,6 +912,79 @@ const AlloyRegistration = () => {
                 }
                 className='form-input'
               />
+            </div>
+
+            <div className='form-group'>
+              <label className='form-label'>
+                <Text strong>Vehicle Image</Text>
+                <Text type='danger'> *</Text>
+              </label>
+              <Text
+                type='secondary'
+                style={{ display: 'block', marginBottom: '8px' }}
+              >
+                Upload a clear photo of your vehicle with alloy wheels
+              </Text>
+
+              {!alloyWarranty.vehicle_image ? (
+                <Dragger
+                  name='vehicle_image'
+                  multiple={false}
+                  accept='image/*'
+                  beforeUpload={handleVehicleImageUpload}
+                  showUploadList={false}
+                  className='upload-dragger'
+                >
+                  <p className='ant-upload-drag-icon'>
+                    <InboxOutlined />
+                  </p>
+                  <p className='ant-upload-text'>
+                    {uploadingVehicleImage
+                      ? 'Uploading...'
+                      : 'Click or drag vehicle image to upload'}
+                  </p>
+                  <p className='ant-upload-hint'>
+                    Support for JPG, PNG, JPEG files. Max size 5MB.
+                  </p>
+                </Dragger>
+              ) : (
+                <div className='uploaded-image-preview'>
+                  <img
+                    src={getImageUrl('vehicle')}
+                    alt='Vehicle'
+                    style={{
+                      width: '100%',
+                      maxWidth: '300px',
+                      height: 'auto',
+                      borderRadius: '8px',
+                      border: '1px solid #d9d9d9'
+                    }}
+                    onError={e => {
+                      console.error(
+                        'Vehicle image failed to load:',
+                        e.target.src
+                      )
+                      console.error('Error event:', e)
+                    }}
+                    onLoad={() => {
+                      console.log(
+                        'Vehicle image loaded successfully:',
+                        getImageUrl('vehicle')
+                      )
+                    }}
+                  />
+                  <div style={{ marginTop: '8px' }}>
+                    <Button
+                      type='primary'
+                      size='small'
+                      onClick={removeVehicleImage}
+                      danger
+                    >
+                      Remove Image
+                    </Button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )
@@ -897,6 +1067,7 @@ const AlloyRegistration = () => {
                   <Text type='secondary'>Model:</Text>
                   <Text strong>
                     {alloys.find(a => a.id == alloyModal)?.modalName ||
+                      alloys.find(a => a.id == alloyModal)?.name ||
                       alloyModal}
                   </Text>
                 </div>
@@ -904,6 +1075,7 @@ const AlloyRegistration = () => {
                   <Text type='secondary'>Size:</Text>
                   <Text strong>
                     {inches.find(i => i.id == alloyInches)?.inches ||
+                      inches.find(i => i.id == alloyInches)?.name ||
                       alloyInches}
                     "
                   </Text>
@@ -911,19 +1083,24 @@ const AlloyRegistration = () => {
                 <div className='review-item'>
                   <Text type='secondary'>PCD:</Text>
                   <Text strong>
-                    {pcds.find(p => p.id == alloyPcd)?.pcd || alloyPcd}
+                    {pcds.find(p => p.id == alloyPcd)?.pcd ||
+                      pcds.find(p => p.id == alloyPcd)?.name ||
+                      alloyPcd}
                   </Text>
                 </div>
                 <div className='review-item'>
                   <Text type='secondary'>Holes:</Text>
                   <Text strong>
-                    {holes.find(h => h.id == alloyHoles)?.holes || alloyHoles}
+                    {holes.find(h => h.id == alloyHoles)?.holes ||
+                      holes.find(h => h.id == alloyHoles)?.name ||
+                      alloyHoles}
                   </Text>
                 </div>
                 <div className='review-item'>
                   <Text type='secondary'>Finish:</Text>
                   <Text strong>
                     {finishes.find(f => f.id == alloyFinish)?.finish ||
+                      finishes.find(f => f.id == alloyFinish)?.name ||
                       alloyFinish}
                   </Text>
                 </div>
@@ -943,6 +1120,37 @@ const AlloyRegistration = () => {
                   <Text type='secondary'>Model:</Text>
                   <Text strong>{alloyWarranty.vehicle_model}</Text>
                 </div>
+                {alloyWarranty.vehicle_image && (
+                  <div className='review-item'>
+                    <Text type='secondary'>Vehicle Image:</Text>
+                    <div style={{ marginTop: '8px' }}>
+                      <img
+                        src={getImageUrl('vehicle')}
+                        alt='Vehicle'
+                        style={{
+                          width: '100%',
+                          maxWidth: '200px',
+                          height: 'auto',
+                          borderRadius: '4px',
+                          border: '1px solid #d9d9d9'
+                        }}
+                        onError={e => {
+                          console.error(
+                            'Vehicle image failed to load:',
+                            e.target.src
+                          )
+                          console.error('Error event:', e)
+                        }}
+                        onLoad={() => {
+                          console.log(
+                            'Review vehicle image loaded successfully:',
+                            getImageUrl('vehicle')
+                          )
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

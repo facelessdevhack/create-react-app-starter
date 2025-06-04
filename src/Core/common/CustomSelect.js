@@ -39,27 +39,65 @@ export default function CustomSelect ({
     console.log('search:', value)
   }
 
+  // Safe filter function with null checks
+  const filterOption = (input, option) => {
+    try {
+      if (!input || !option || !option.children) {
+        return true
+      }
+      const searchText = input.toLowerCase()
+      const optionText = option.children.toLowerCase()
+      return optionText.includes(searchText)
+    } catch (error) {
+      console.error('Filter error:', error)
+      return true
+    }
+  }
+
+  // Safe onChange handler
+  const handleChange = e => {
+    try {
+      setSelected(e)
+      if (onChange && typeof onChange === 'function') {
+        onChange(e)
+      }
+    } catch (error) {
+      console.error('Change handler error:', error)
+    }
+  }
+
   return (
     <Select
       showSearch
       placeholder={placeholder}
       optionFilterProp='children'
-      onChange={e => {
-        setSelected(e)
-        onChange(e)
-      }}
+      onChange={handleChange}
       onSearch={onSearch}
       value={selected}
       defaultValue={defaultValue}
-      filterOption={(input, option) =>
-        option.children.toLowerCase().includes(input.toLowerCase())
-      }
+      filterOption={filterOption}
+      notFoundContent='No data found'
     >
-      {list?.map(item => (
-        <Option value={item.id} key={item.id}>
-          {item.name}
-        </Option>
-      ))}
+      {list?.map(item => {
+        // Handle different property names for display text
+        const displayText =
+          item.name ||
+          item.modalName ||
+          item.inches ||
+          item.pcd ||
+          item.holes ||
+          item.finish ||
+          item.width ||
+          item.size ||
+          item.id ||
+          'Unknown'
+
+        return (
+          <Option value={item.id} key={item.id}>
+            {displayText}
+          </Option>
+        )
+      })}
     </Select>
     // <Listbox value={selected} onChange={setSelected}>
     //   {() => (

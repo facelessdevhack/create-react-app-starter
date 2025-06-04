@@ -14,7 +14,8 @@ import {
   Space,
   Tag,
   Progress,
-  Badge
+  Badge,
+  Upload
 } from 'antd'
 import {
   ArrowLeftOutlined,
@@ -29,17 +30,18 @@ import {
   CopyOutlined,
   EnvironmentOutlined,
   CalendarOutlined,
-  ShoppingCartOutlined
+  ShoppingCartOutlined,
+  InboxOutlined
 } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
-import { client } from '../../API/api'
+import { client } from '../../Core/client'
 import CustomSelect from '../../Core/common/CustomSelect'
 import { AuthContext } from '../../Core/Auth/AuthContext'
-import ImageUpload from '../../Core/common/ImageUpload'
 import './alloyRegistration.css'
 
 const { Title, Text, Paragraph } = Typography
 const { Step } = Steps
+const { Dragger } = Upload
 
 const AlloyRegistrationCopy = () => {
   const navigate = useNavigate()
@@ -106,14 +108,22 @@ const AlloyRegistrationCopy = () => {
           client.get('/finishes')
         ])
 
-      setAlloys(alloysRes.data || [])
-      setInches(inchesRes.data || [])
-      setPcds(pcdsRes.data || [])
-      setHoles(holesRes.data || [])
-      setFinishes(finishesRes.data || [])
+      // Add null checks and ensure arrays
+      setAlloys(Array.isArray(alloysRes.data) ? alloysRes.data : [])
+      setInches(Array.isArray(inchesRes.data) ? inchesRes.data : [])
+      setPcds(Array.isArray(pcdsRes.data) ? pcdsRes.data : [])
+      setHoles(Array.isArray(holesRes.data) ? holesRes.data : [])
+      setFinishes(Array.isArray(finishesRes.data) ? finishesRes.data : [])
     } catch (error) {
       console.error('Error fetching dropdown data:', error)
       message.error('Failed to load form data. Please refresh the page.')
+
+      // Set empty arrays as fallback
+      setAlloys([])
+      setInches([])
+      setPcds([])
+      setHoles([])
+      setFinishes([])
     } finally {
       setIsLoading(false)
     }
@@ -427,13 +437,23 @@ const AlloyRegistrationCopy = () => {
                     <Text className='form-label'>Warranty Card Image</Text>
                   }
                 >
-                  <ImageUpload
-                    onImageChange={file =>
-                      updateAlloyWarranty('warranty_card_image', file)
-                    }
-                    currentImage={alloyWarranty.warranty_card_image}
-                    placeholder='Upload warranty card image'
-                  />
+                  <Dragger
+                    name='warranty_card_image'
+                    maxCount={1}
+                    onChange={info => {
+                      const file = info.file.originFileObj
+                      if (file) {
+                        updateAlloyWarranty('warranty_card_image', file)
+                      }
+                    }}
+                    beforeUpload={file => {
+                      return false
+                    }}
+                  >
+                    <p className='ant-upload-text'>
+                      Click or drag file to this area to upload
+                    </p>
+                  </Dragger>
                 </Form.Item>
               </div>
 
@@ -441,13 +461,23 @@ const AlloyRegistrationCopy = () => {
                 <Form.Item
                   label={<Text className='form-label'>Invoice Image</Text>}
                 >
-                  <ImageUpload
-                    onImageChange={file =>
-                      updateAlloyWarranty('invoice_image', file)
-                    }
-                    currentImage={alloyWarranty.invoice_image}
-                    placeholder='Upload purchase invoice'
-                  />
+                  <Dragger
+                    name='invoice_image'
+                    maxCount={1}
+                    onChange={info => {
+                      const file = info.file.originFileObj
+                      if (file) {
+                        updateAlloyWarranty('invoice_image', file)
+                      }
+                    }}
+                    beforeUpload={file => {
+                      return false
+                    }}
+                  >
+                    <p className='ant-upload-text'>
+                      Click or drag file to this area to upload
+                    </p>
+                  </Dragger>
                 </Form.Item>
               </div>
             </Form>
