@@ -40,8 +40,6 @@ const Login = () => {
   const onFinish = async values => {
     setLoading(true)
     try {
-      console.log('Dealer login attempt:', values)
-
       const loginData = {
         contact_no: values.contact_no,
         password: values.password
@@ -87,8 +85,6 @@ const Login = () => {
         throw new Error(response.data.message || 'Login failed')
       }
     } catch (error) {
-      console.error('Login error:', error)
-
       let errorMessage = 'Login failed. Please try again.'
 
       if (error.response) {
@@ -116,8 +112,7 @@ const Login = () => {
     }
   }
 
-  const onFinishFailed = errorInfo => {
-    console.log('Login form failed:', errorInfo)
+  const onFinishFailed = () => {
     message.error('Please fill in all required fields correctly')
   }
 

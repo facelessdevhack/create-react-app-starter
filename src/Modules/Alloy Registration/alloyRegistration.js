@@ -228,7 +228,6 @@ const AlloyRegistration = () => {
         message.error(response.data?.message || 'Registration failed')
       }
     } catch (error) {
-      console.error('Registration error:', error)
       message.error(error.response?.data?.message || 'Registration failed')
     } finally {
       setLoading(false)
@@ -244,7 +243,6 @@ const AlloyRegistration = () => {
 
     // generate 6 digit otp
     const otp = Math.floor(100000 + Math.random() * 900000).toString()
-    console.log('Generated OTP:', otp)
 
     // For Ant Design v5 Input.OTP, we can set the string directly
     setAlloyWarranty(prev => ({
@@ -257,28 +255,23 @@ const AlloyRegistration = () => {
         otp,
         id: alloyWarranty.id
       })
-      .then(res => {
-        console.log('OTP updated successfully:', res)
-
+      .then(() => {
         // Send OTP via backend SMS API
         client
           .post('/sms/send-otp', {
             mobile_no: alloyWarranty.mobile_no,
             otp: otp
           })
-          .then(res => {
-            console.log('OTP SMS sent successfully:', res)
+          .then(() => {
             message.success('OTP sent to your mobile number')
           })
-          .catch(err => {
-            console.log('OTP SMS sending error:', err)
+          .catch(() => {
             message.warning(
               'OTP generated but SMS sending failed. Please try again.'
             )
           })
       })
-      .catch(err => {
-        console.log('OTP update error:', err)
+      .catch(() => {
         message.error('Failed to generate OTP. Please try again.')
       })
   }
@@ -303,8 +296,6 @@ const AlloyRegistration = () => {
       otpValue = String(otpValue)
     }
 
-    console.log('Verifying OTP:', otpValue)
-
     // Check if the OTP is complete
     if (otpValue.length !== 6) {
       message.error('Please enter the complete 6-digit OTP')
@@ -316,19 +307,14 @@ const AlloyRegistration = () => {
         id: alloyWarranty.id,
         otp: otpValue
       })
-      .then(res => {
-        console.log('OTP verification successful:', res)
-
+      .then(() => {
         // Send confirmation SMS via backend API
         client
           .post('/sms/send-confirmation', {
             mobile_no: alloyWarranty.mobile_no
           })
-          .then(res => {
-            console.log('SMS confirmation sent:', res)
-          })
-          .catch(err => {
-            console.log('SMS confirmation error:', err)
+          .catch(() => {
+            console.warn('Warranty confirmation SMS failed')
           })
 
         message.success('OTP Verified Successfully')
@@ -339,8 +325,7 @@ const AlloyRegistration = () => {
           window.location.reload()
         }, 3000)
       })
-      .catch(err => {
-        console.error('OTP verification error:', err)
+      .catch(() => {
         message.error('OTP Verification Failed. Please try again.')
       })
   }
